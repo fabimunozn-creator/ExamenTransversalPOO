@@ -10,6 +10,7 @@
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
 <?import javafx.scene.effect.ColorAdjust?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
@@ -30,7 +31,7 @@
                   <Font name="System Bold" size="16.0" />
                </font>
             </Label>
-            <Label layoutX="1039.0" layoutY="23.0" prefHeight="25.0" prefWidth="139.0" style="-fx-background-color: #7c9b19; -fx-background-radius: 9;" textFill="#112b04">
+            <Label fx:id="labelConsolasActivas" layoutX="1039.0" layoutY="23.0" prefHeight="25.0" prefWidth="139.0" style="-fx-background-color: #7c9b19; -fx-background-radius: 9;" textFill="#112b04">
                <font>
                   <Font name="System Bold" size="16.0" />
                </font>
@@ -61,8 +62,8 @@
                               <Font name="Arial Narrow" size="19.0" />
                            </font>
                         </Label>
-                        <ComboBox layoutX="204.0" layoutY="40.0" prefHeight="29.0" prefWidth="139.0" style="-fx-background-color: #22451a; -fx-border-color: #567e41; -fx-border-radius: 5; -fx-border-width: 3; -fx-text-base-color: #567e41; -fx-font-family: Arial; -fx-font-style: Narrow;" />
-                        <CheckBox layoutX="208.0" layoutY="92.0" mnemonicParsing="false" prefHeight="14.0" prefWidth="13.0" style="-fx-scale-x: 1.5; -fx-scale-y: 1.5;">
+                        <ComboBox fx:id="comboGénero" layoutX="204.0" layoutY="40.0" prefHeight="29.0" prefWidth="139.0" style="-fx-background-color: #22451a; -fx-border-color: #567e41; -fx-border-radius: 5; -fx-border-width: 3; -fx-text-base-color: #567e41; -fx-font-family: Arial; -fx-font-style: Narrow;" />
+                        <CheckBox fx:id="checkManual" layoutX="208.0" layoutY="92.0" mnemonicParsing="false" prefHeight="14.0" prefWidth="13.0" style="-fx-scale-x: 1.5; -fx-scale-y: 1.5;">
                            <effect>
                               <ColorAdjust brightness="0.07" contrast="-0.36" hue="0.63" saturation="0.61" />
                            </effect>
@@ -89,8 +90,11 @@
                                  <effect>
                                     <ColorAdjust hue="0.54" saturation="0.64" />
                                  </effect>
+                                 <toggleGroup>
+                                    <ToggleGroup fx:id="groupDiscoCartucho" />
+                                 </toggleGroup>
                               </RadioButton>
-                              <RadioButton layoutX="9.0" layoutY="32.0" mnemonicParsing="false" style="-fx-background-color: #22451a;">
+                              <RadioButton layoutX="9.0" layoutY="32.0" mnemonicParsing="false" style="-fx-background-color: #22451a;" toggleGroup="$groupDiscoCartucho">
                                  <effect>
                                     <ColorAdjust hue="0.54" saturation="0.64" />
                                  </effect>
@@ -118,13 +122,16 @@
                      <effect>
                         <ColorAdjust hue="0.54" saturation="0.64" />
                      </effect>
+                     <toggleGroup>
+                        <ToggleGroup fx:id="groupJuegoConsola" />
+                     </toggleGroup>
                   </RadioButton>
                   <Label layoutX="48.0" layoutY="41.0" text="Videojuego (JUE-)" textFill="#b2f569">
                      <font>
                         <Font name="Arial Narrow" size="19.0" />
                      </font>
                   </Label>
-                  <Label layoutX="226.0" layoutY="41.0" text="Consola Retro(CON-)" textFill="#b2f569">
+                  <Label layoutX="206.0" layoutY="41.0" text="Consola Retro(CON-)" textFill="#b2f569">
                      <font>
                         <Font name="Arial Narrow" size="19.0" />
                      </font>
@@ -134,8 +141,8 @@
                         <Font name="Arial Narrow" size="19.0" />
                      </font>
                   </Label>
-                  <TextField layoutX="30.0" layoutY="92.0" prefHeight="29.0" prefWidth="80.0" style="-fx-background-color: #22451a; -fx-border-color: #567e41; -fx-border-width: 3; -fx-border-radius: 5; -fx-text-fill: #567e41; -fx-font-style: Narrow; -fx-font-family: Arial;" />
-                  <RadioButton layoutX="207.0" layoutY="44.0" mnemonicParsing="false" style="-fx-background-color: #22451a;">
+                  <TextField fx:id="fieldID" layoutX="30.0" layoutY="92.0" prefHeight="29.0" prefWidth="80.0" style="-fx-background-color: #22451a; -fx-border-color: #567e41; -fx-border-width: 3; -fx-border-radius: 5; -fx-text-fill: #567e41; -fx-font-style: Narrow; -fx-font-family: Arial;" />
+                  <RadioButton layoutX="187.0" layoutY="44.0" mnemonicParsing="false" style="-fx-background-color: #22451a;" toggleGroup="$groupJuegoConsola">
                      <effect>
                         <ColorAdjust hue="0.54" saturation="0.64" />
                      </effect>
@@ -145,26 +152,26 @@
                         <Font name="Arial Narrow" size="19.0" />
                      </font>
                   </Label>
-                  <TextField layoutX="125.0" layoutY="92.0" prefHeight="29.0" prefWidth="148.0" style="-fx-background-color: #22451a; -fx-border-color: #567e41; -fx-border-width: 3; -fx-border-radius: 5; -fx-text-fill: #567e41; -fx-font-style: Narrow; -fx-font-family: Arial;" />
-                  <Label layoutX="286.0" layoutY="70.0" text="Precio Base Diario" textFill="#b2f569">
+                  <TextField fx:id="fieldNomProducto" layoutX="125.0" layoutY="92.0" prefHeight="29.0" prefWidth="148.0" style="-fx-background-color: #22451a; -fx-border-color: #567e41; -fx-border-width: 3; -fx-border-radius: 5; -fx-text-fill: #567e41; -fx-font-style: Narrow; -fx-font-family: Arial;" />
+                  <Label layoutX="286.0" layoutY="70.0" text="\$ x Día" textFill="#b2f569">
                      <font>
                         <Font name="Arial Narrow" size="19.0" />
                      </font>
                   </Label>
-                  <TextField layoutX="286.0" layoutY="92.0" prefHeight="29.0" prefWidth="154.0" style="-fx-background-color: #22451a; -fx-border-color: #567e41; -fx-border-width: 3; -fx-border-radius: 5; -fx-text-fill: #567e41; -fx-font-style: Narrow; -fx-font-family: Arial;" />
-                  <ComboBox layoutX="30.0" layoutY="148.0" prefHeight="29.0" prefWidth="126.0" style="-fx-background-color: #22451a; -fx-border-color: #567e41; -fx-border-radius: 5; -fx-border-width: 3; -fx-text-base-color: #567e41; -fx-font-family: Arial; -fx-font-style: Narrow;" />
+                  <TextField fx:id="fieldPrecioDia" layoutX="286.0" layoutY="92.0" prefHeight="29.0" prefWidth="100.0" style="-fx-background-color: #22451a; -fx-border-color: #567e41; -fx-border-width: 3; -fx-border-radius: 5; -fx-text-fill: #567e41; -fx-font-style: Narrow; -fx-font-family: Arial;" />
+                  <ComboBox fx:id="comboPlataforma" layoutX="30.0" layoutY="148.0" prefHeight="29.0" prefWidth="124.0" style="-fx-background-color: #22451a; -fx-border-color: #567e41; -fx-border-radius: 5; -fx-border-width: 3; -fx-text-base-color: #567e41; -fx-font-family: Arial; -fx-font-style: Narrow;" />
                   <Label layoutX="30.0" layoutY="126.0" text="Plataforma" textFill="#b2f569">
                      <font>
                         <Font name="Arial Narrow" size="19.0" />
                      </font>
                   </Label>
-                  <DatePicker layoutX="168.0" layoutY="147.0" prefHeight="31.0" prefWidth="126.0" style="-fx-control-inner-background: #22451a; -fx-border-color: #567e41; -fx-border-width: 3; -fx-border-radius: 5; -fx-text-fill: #567e41;" />
+                  <DatePicker fx:id="dateFechaArriendo" layoutX="168.0" layoutY="147.0" prefHeight="31.0" prefWidth="126.0" style="-fx-control-inner-background: #22451a; -fx-border-color: #567e41; -fx-border-width: 3; -fx-border-radius: 5; -fx-text-fill: #567e41;" />
                   <Label layoutX="167.0" layoutY="126.0" text="Fecha de Arriendo" textFill="#b2f569">
                      <font>
                         <Font name="Arial Narrow" size="19.0" />
                      </font>
                   </Label>
-                  <ComboBox layoutX="301.0" layoutY="148.0" prefHeight="29.0" prefWidth="139.0" style="-fx-background-color: #22451a; -fx-border-color: #567e41; -fx-border-radius: 5; -fx-border-width: 3; -fx-text-base-color: #567e41; -fx-font-family: Arial; -fx-font-style: Narrow;" />
+                  <ComboBox fx:id="comboEstadoArriendo" layoutX="301.0" layoutY="148.0" prefHeight="29.0" prefWidth="139.0" style="-fx-background-color: #22451a; -fx-border-color: #567e41; -fx-border-radius: 5; -fx-border-width: 3; -fx-text-base-color: #567e41; -fx-font-family: Arial; -fx-font-style: Narrow;" />
                   <Label layoutX="303.0" layoutY="126.0" text="Estado Arriendo" textFill="#b2f569">
                      <font>
                         <Font name="Arial Narrow" size="19.0" />
@@ -188,16 +195,16 @@
                               <Font name="Arial Narrow" size="19.0" />
                            </font>
                         </Label>
-                        <ComboBox layoutX="203.0" layoutY="39.0" prefHeight="29.0" prefWidth="139.0" style="-fx-background-color: #22451a; -fx-border-color: #567e41; -fx-border-radius: 5; -fx-border-width: 3; -fx-text-base-color: #567e41; -fx-font-family: Arial; -fx-font-style: Narrow;" />
+                        <ComboBox fx:id="comboTipoCableado" layoutX="203.0" layoutY="39.0" prefHeight="29.0" prefWidth="139.0" style="-fx-background-color: #22451a; -fx-border-color: #567e41; -fx-border-radius: 5; -fx-border-width: 3; -fx-text-base-color: #567e41; -fx-font-family: Arial; -fx-font-style: Narrow;" />
                         <Label layoutX="40.0" layoutY="-1.0" lineSpacing="5.0" prefHeight="79.0" prefWidth="152.0" text="Cantidad Controles Incluidos: " textFill="#b2f569" wrapText="true">
                            <font>
                               <Font name="Arial Narrow" size="19.0" />
                            </font>
                         </Label>
-                        <TextField layoutX="114.0" layoutY="39.0" prefHeight="29.0" prefWidth="37.0" style="-fx-background-color: #22451a; -fx-border-color: #567e41; -fx-border-width: 3; -fx-border-radius: 5; -fx-text-fill: #567e41; -fx-font-style: Narrow; -fx-font-family: Arial;" />
+                        <TextField fx:id="fieldNumControles" layoutX="114.0" layoutY="39.0" prefHeight="29.0" prefWidth="37.0" style="-fx-background-color: #22451a; -fx-border-color: #567e41; -fx-border-width: 3; -fx-border-radius: 5; -fx-text-fill: #567e41; -fx-font-style: Narrow; -fx-font-family: Arial;" />
                      </children>
                   </AnchorPane>
-                  <Button layoutX="234.0" layoutY="606.0" mnemonicParsing="false" prefHeight="57.0" prefWidth="207.0" style="-fx-background-color: #b2f569; -fx-background-radius: 10;" text="REGISTRAR" textFill="#22451a">
+                  <Button fx:id="buttonRegistrar" layoutX="234.0" layoutY="606.0" mnemonicParsing="false" prefHeight="57.0" prefWidth="207.0" style="-fx-background-color: #b2f569; -fx-background-radius: 10;" text="REGISTRAR" textFill="#22451a">
                      <font>
                         <Font name="Agency FB" size="31.0" />
                      </font>
@@ -209,25 +216,25 @@
                               <Font name="Arial Narrow" size="19.0" />
                            </font>
                         </Label>
-                        <TextField layoutX="13.0" layoutY="30.0" prefHeight="29.0" prefWidth="148.0" style="-fx-background-color: #22451a; -fx-border-color: #567e41; -fx-border-width: 3; -fx-border-radius: 5; -fx-text-fill: #567e41; -fx-font-style: Narrow; -fx-font-family: Arial;" />
-                        <Label layoutX="13.0" layoutY="57.0" text="Nombre Cliente" textFill="#b2f569">
+                        <TextField fx:id="fieldRut" layoutX="13.0" layoutY="30.0" prefHeight="29.0" prefWidth="148.0" style="-fx-background-color: #22451a; -fx-border-color: #567e41; -fx-border-width: 3; -fx-border-radius: 5; -fx-text-fill: #567e41; -fx-font-style: Narrow; -fx-font-family: Arial;" />
+                        <Label layoutX="13.0" layoutY="57.0" text="Nombre" textFill="#b2f569">
                            <font>
                               <Font name="Arial Narrow" size="19.0" />
                            </font>
                         </Label>
-                        <TextField layoutX="13.0" layoutY="79.0" prefHeight="29.0" prefWidth="148.0" style="-fx-background-color: #22451a; -fx-border-color: #567e41; -fx-border-width: 3; -fx-border-radius: 5; -fx-text-fill: #567e41; -fx-font-style: Narrow; -fx-font-family: Arial;" />
-                        <Label layoutX="13.0" layoutY="108.0" text="Correo Cliente" textFill="#b2f569">
+                        <TextField fx:id="fieldNomCliente" layoutX="13.0" layoutY="79.0" prefHeight="29.0" prefWidth="148.0" style="-fx-background-color: #22451a; -fx-border-color: #567e41; -fx-border-width: 3; -fx-border-radius: 5; -fx-text-fill: #567e41; -fx-font-style: Narrow; -fx-font-family: Arial;" />
+                        <Label layoutX="13.0" layoutY="108.0" text="Correo" textFill="#b2f569">
                            <font>
                               <Font name="Arial Narrow" size="19.0" />
                            </font>
                         </Label>
-                        <TextField layoutX="13.0" layoutY="130.0" prefHeight="29.0" prefWidth="148.0" style="-fx-background-color: #22451a; -fx-border-color: #567e41; -fx-border-width: 3; -fx-border-radius: 5; -fx-text-fill: #567e41; -fx-font-style: Narrow; -fx-font-family: Arial;" />
+                        <TextField fx:id="fieldCorreoCliente" layoutX="13.0" layoutY="130.0" prefHeight="29.0" prefWidth="148.0" style="-fx-background-color: #22451a; -fx-border-color: #567e41; -fx-border-width: 3; -fx-border-radius: 5; -fx-text-fill: #567e41; -fx-font-style: Narrow; -fx-font-family: Arial;" />
                         <Label layoutX="13.0" layoutY="159.0" text="Teléfono" textFill="#b2f569">
                            <font>
                               <Font name="Arial Narrow" size="19.0" />
                            </font>
                         </Label>
-                        <TextField layoutX="13.0" layoutY="181.0" prefHeight="29.0" prefWidth="148.0" style="-fx-background-color: #22451a; -fx-border-color: #567e41; -fx-border-width: 3; -fx-border-radius: 5; -fx-text-fill: #567e41; -fx-font-style: Narrow; -fx-font-family: Arial;" />
+                        <TextField fx:id="fieldTelefonoCliente" layoutX="13.0" layoutY="181.0" prefHeight="29.0" prefWidth="148.0" style="-fx-background-color: #22451a; -fx-border-color: #567e41; -fx-border-width: 3; -fx-border-radius: 5; -fx-text-fill: #567e41; -fx-font-style: Narrow; -fx-font-family: Arial;" />
                         <Label alignment="CENTER" layoutX="30.0" layoutY="-11.0" prefHeight="22.0" prefWidth="114.0" style="-fx-background-color: #22451a; -fx-opacity: 1;" text="Datos Cliente" textFill="#b2f569">
                            <font>
                               <Font name="Arial Narrow" size="19.0" />
@@ -254,7 +261,7 @@
                               <Insets left="5.0" right="5.0" />
                            </padding>
                         </Label>
-                        <Label alignment="CENTER" contentDisplay="TOP" layoutX="14.0" layoutY="44.0" prefHeight="62.0" prefWidth="178.0" style="-fx-background-color: #22451a; -fx-opacity: 1; -fx-scale-y: 2;" text="\$--" textFill="#b2f569">
+                        <Label fx:id="labelCostoFinal" alignment="CENTER" contentDisplay="TOP" layoutX="14.0" layoutY="44.0" prefHeight="62.0" prefWidth="178.0" style="-fx-background-color: #22451a; -fx-opacity: 1; -fx-scale-y: 2;" text="\$--" textFill="#b2f569">
                            <font>
                               <Font name="Arial Narrow" size="48.0" />
                            </font>
@@ -264,6 +271,12 @@
                         </Label>
                      </children>
                   </AnchorPane>
+                  <Label layoutX="396.0" layoutY="44.0" prefHeight="52.0" prefWidth="66.0" text="Días Arriendo" textFill="#b2f569" wrapText="true">
+                     <font>
+                        <Font name="Arial Narrow" size="16.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="fieldDiasArriendo" layoutX="396.0" layoutY="92.0" prefHeight="29.0" prefWidth="43.0" style="-fx-background-color: #22451a; -fx-border-color: #567e41; -fx-border-width: 3; -fx-border-radius: 5; -fx-text-fill: #567e41; -fx-font-style: Narrow; -fx-font-family: Arial;" />
                </children>
             </Pane>
          </center>
@@ -279,18 +292,18 @@
                         <Font name="Agency FB" size="28.0" />
                      </font>
                   </Label>
-                  <TableView layoutX="21.0" layoutY="91.0" prefHeight="576.0" prefWidth="811.0" style="-fx-background-color: #22451a; -fx-background-radius: 15;">
+                  <TableView fx:id="tableRentas" layoutX="21.0" layoutY="91.0" prefHeight="576.0" prefWidth="811.0" style="-fx-background-color: #22451a; -fx-background-radius: 15;">
                     <columns>
-                      <TableColumn prefWidth="75.0" resizable="false" style="-fx-background-color: #7c9b19; -fx-border-color: #112b04; -fx-text-fill: #112b04; -fx-size: 42; -fx-font-size: 15; -fx-font-family: Arial; -fx-font-style: Narrow; -fx-background-radius: 4;" text="ID" />
-                      <TableColumn prefWidth="75.0" resizable="false" style="-fx-background-color: #7c9b19; -fx-border-color: #112b04; -fx-text-fill: #112b04; -fx-size: 42; -fx-font-size: 15; -fx-font-family: Arial; -fx-font-style: Narrow; -fx-background-radius: 4;" text="Tipo" />
-                        <TableColumn prefWidth="75.0" resizable="false" style="-fx-background-color: #7c9b19; -fx-border-color: #112b04; -fx-text-fill: #112b04; -fx-size: 42; -fx-font-size: 15; -fx-font-family: Arial; -fx-font-style: Narrow; -fx-background-radius: 4;" text="Producto" />
-                        <TableColumn prefWidth="99.0" resizable="false" style="-fx-background-color: #7c9b19; -fx-border-color: #112b04; -fx-text-fill: #112b04; -fx-size: 42; -fx-font-size: 15; -fx-font-family: Arial; -fx-font-style: Narrow; -fx-background-radius: 4;" text="Plataforma" />
-                        <TableColumn prefWidth="70.0" resizable="false" style="-fx-background-color: #7c9b19; -fx-border-color: #112b04; -fx-text-fill: #112b04; -fx-size: 42; -fx-font-size: 15; -fx-font-family: Arial; -fx-font-style: Narrow; -fx-background-radius: 4;" text="Detalles" />
-                        <TableColumn prefWidth="74.0" resizable="false" style="-fx-background-color: #7c9b19; -fx-border-color: #112b04; -fx-text-fill: #112b04; -fx-size: 42; -fx-font-size: 15; -fx-font-family: Arial; -fx-font-style: Narrow; -fx-background-radius: 4;" text="Cliente" />
-                        <TableColumn prefWidth="42.0" resizable="false" style="-fx-background-color: #7c9b19; -fx-border-color: #112b04; -fx-text-fill: #112b04; -fx-size: 42; -fx-font-size: 15; -fx-font-family: Arial; -fx-font-style: Narrow; -fx-background-radius: 4;" text="Días" />
-                        <TableColumn prefWidth="93.0" resizable="false" style="-fx-background-color: #7c9b19; -fx-border-color: #112b04; -fx-text-fill: #112b04; -fx-size: 42; -fx-font-size: 15; -fx-font-family: Arial; -fx-font-style: Narrow; -fx-background-radius: 4;" text="Total" />
-                        <TableColumn prefWidth="99.0" resizable="false" style="-fx-background-color: #7c9b19; -fx-border-color: #112b04; -fx-text-fill: #112b04; -fx-size: 42; -fx-font-size: 15; -fx-font-family: Arial; -fx-font-style: Narrow; -fx-background-radius: 4;" text="Estado" />
-                        <TableColumn prefWidth="108.0" resizable="false" style="-fx-background-color: #7c9b19; -fx-border-color: #112b04; -fx-text-fill: #112b04; -fx-size: 42; -fx-font-size: 15; -fx-font-family: Arial; -fx-font-style: Narrow; -fx-background-radius: 4;" />
+                      <TableColumn fx:id="colID" prefWidth="75.0" resizable="false" style="-fx-background-color: #7c9b19; -fx-border-color: #112b04; -fx-text-fill: #112b04; -fx-size: 42; -fx-font-size: 15; -fx-font-family: Arial; -fx-font-style: Narrow; -fx-background-radius: 4;" text="ID" />
+                      <TableColumn fx:id="colTipo" prefWidth="75.0" resizable="false" style="-fx-background-color: #7c9b19; -fx-border-color: #112b04; -fx-text-fill: #112b04; -fx-size: 42; -fx-font-size: 15; -fx-font-family: Arial; -fx-font-style: Narrow; -fx-background-radius: 4;" text="Tipo" />
+                        <TableColumn fx:id="colProducto" prefWidth="75.0" resizable="false" style="-fx-background-color: #7c9b19; -fx-border-color: #112b04; -fx-text-fill: #112b04; -fx-size: 42; -fx-font-size: 15; -fx-font-family: Arial; -fx-font-style: Narrow; -fx-background-radius: 4;" text="Producto" />
+                        <TableColumn fx:id="colPlataforma" prefWidth="99.0" resizable="false" style="-fx-background-color: #7c9b19; -fx-border-color: #112b04; -fx-text-fill: #112b04; -fx-size: 42; -fx-font-size: 15; -fx-font-family: Arial; -fx-font-style: Narrow; -fx-background-radius: 4;" text="Plataforma" />
+                        <TableColumn fx:id="colDetalles" prefWidth="70.0" resizable="false" style="-fx-background-color: #7c9b19; -fx-border-color: #112b04; -fx-text-fill: #112b04; -fx-size: 42; -fx-font-size: 15; -fx-font-family: Arial; -fx-font-style: Narrow; -fx-background-radius: 4;" text="Detalles" />
+                        <TableColumn fx:id="colCliente" prefWidth="74.0" resizable="false" style="-fx-background-color: #7c9b19; -fx-border-color: #112b04; -fx-text-fill: #112b04; -fx-size: 42; -fx-font-size: 15; -fx-font-family: Arial; -fx-font-style: Narrow; -fx-background-radius: 4;" text="Cliente" />
+                        <TableColumn fx:id="colDias" prefWidth="42.0" resizable="false" style="-fx-background-color: #7c9b19; -fx-border-color: #112b04; -fx-text-fill: #112b04; -fx-size: 42; -fx-font-size: 15; -fx-font-family: Arial; -fx-font-style: Narrow; -fx-background-radius: 4;" text="Días" />
+                        <TableColumn fx:id="colTotal" prefWidth="93.0" resizable="false" style="-fx-background-color: #7c9b19; -fx-border-color: #112b04; -fx-text-fill: #112b04; -fx-size: 42; -fx-font-size: 15; -fx-font-family: Arial; -fx-font-style: Narrow; -fx-background-radius: 4;" text="Total" />
+                        <TableColumn fx:id="colEstado" prefWidth="99.0" resizable="false" style="-fx-background-color: #7c9b19; -fx-border-color: #112b04; -fx-text-fill: #112b04; -fx-size: 42; -fx-font-size: 15; -fx-font-family: Arial; -fx-font-style: Narrow; -fx-background-radius: 4;" text="Estado" />
+                        <TableColumn fx:id="colButton" prefWidth="108.0" resizable="false" style="-fx-background-color: #7c9b19; -fx-border-color: #112b04; -fx-text-fill: #112b04; -fx-size: 42; -fx-font-size: 15; -fx-font-family: Arial; -fx-font-style: Narrow; -fx-background-radius: 4;" />
                     </columns>
                   </TableView>
                </children>
