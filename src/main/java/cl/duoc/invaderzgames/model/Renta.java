@@ -2,7 +2,7 @@ package cl.duoc.invaderzgames.model;
 
 import java.time.LocalDate;
 
-public abstract class Renta {
+public abstract class Renta implements Verificable{
     protected String nombreProducto;
     protected String plataforma;
     protected int diasArriendo;

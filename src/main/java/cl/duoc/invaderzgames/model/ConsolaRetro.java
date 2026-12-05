@@ -55,4 +55,8 @@ public class ConsolaRetro extends Renta {
     }
 
 
+    @Override
+    public boolean todoComponenteEnBuenEstado() {
+        return false;
+    }
 }

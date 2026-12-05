@@ -70,4 +70,9 @@ public class Videojuego extends Renta {
 
         return precioFinal + recargoFijo;
     }
+
+    @Override
+    public boolean todoComponenteEnBuenEstado() {
+        return false;
+    }
 }
