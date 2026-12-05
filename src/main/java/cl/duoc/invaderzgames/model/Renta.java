@@ -96,4 +96,6 @@ public abstract class Renta {
                 ", precioPorDia=" + precioPorDia +
                 '}';
     }
+
+    public abstract double calcularCosto();
 }
