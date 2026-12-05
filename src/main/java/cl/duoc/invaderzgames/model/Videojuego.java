@@ -59,15 +59,15 @@ public class Videojuego extends Renta {
         }
         double descuento = 1;
 
-        double cantidadSemanas = 0;
-        if (super.diasArriendo % 7 == 0){
-            cantidadSemanas += 1;
+        double precioFinal = (double) (super.precioPorDia * super.diasArriendo);
 
+        int repeticion = 0;
+        while (repeticion < super.diasArriendo){
+            if (super.diasArriendo % 7 == 0){
+                precioFinal *= 1 - 0.15;
+            }
         }
-        //descuento = 1 - 0.15;
 
-        double precioFinal = (double) (super.precioPorDia * super.diasArriendo)*descuento + recargoFijo;;
-
-        return precioFinal;
+        return precioFinal + recargoFijo;
     }
 }

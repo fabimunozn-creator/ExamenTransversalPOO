@@ -44,7 +44,7 @@ public class ConsolaRetro extends Renta {
 
     @Override
     public double calcularCosto() {
-        return 0;
+
     }
 
 
