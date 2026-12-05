@@ -44,7 +44,14 @@ public class ConsolaRetro extends Renta {
 
     @Override
     public double calcularCosto() {
+        double precioPorCable = 0;
+        if (tipoCableado.equalsIgnoreCase("HDMI")) {
+            precioPorCable = 3000;
+        }
+        double costoAdic = (double) 1500 * cantidadControles+1;
+        double precioFinal = (double) super.precioPorDia * super.diasArriendo;
 
+        return precioFinal + costoAdic + precioPorCable;
     }
 
 
