@@ -3,6 +3,7 @@ package cl.duoc.invaderzgames.model;
 import java.time.LocalDate;
 
 public abstract class Renta implements Verificable{
+    protected String ID;
     protected String nombreProducto;
     protected String plataforma;
     protected int diasArriendo;
@@ -13,8 +14,8 @@ public abstract class Renta implements Verificable{
     public Renta() {
     }
 
-    public Renta(String nombreProducto, String plataforma, int diasArriendo, LocalDate fechaArriendo, String estadoArriendo, int precioPorDia) {
-
+    public Renta(String ID, String nombreProducto, String plataforma, int diasArriendo, LocalDate fechaArriendo, String estadoArriendo, int precioPorDia) {
+        setID(ID);
         setNombreProducto(nombreProducto);
         this.plataforma = plataforma;
         setDiasArriendo(diasArriendo);
@@ -23,6 +24,13 @@ public abstract class Renta implements Verificable{
         setPrecioPorDia(precioPorDia);
     }
 
+    public String getID() {
+        return ID;
+    }
+
+    public void setID(String ID) {
+        this.ID = ID;
+    }
 
     public String getNombreProducto() {
         return nombreProducto;
