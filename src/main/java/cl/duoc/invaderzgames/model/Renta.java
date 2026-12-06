@@ -10,18 +10,20 @@ public abstract class Renta implements Verificable{
     protected LocalDate fechaArriendo;
     protected String estadoArriendo;
     protected int precioPorDia;
+    protected Cliente cliente;
 
     public Renta() {
     }
 
-    public Renta(String ID, String nombreProducto, String plataforma, int diasArriendo, LocalDate fechaArriendo, String estadoArriendo, int precioPorDia) {
+    public Renta(String ID, String nombreProducto, String plataforma, int diasArriendo, LocalDate fechaArriendo, String estadoArriendo, int precioPorDia, Cliente cliente) {
         setID(ID);
         setNombreProducto(nombreProducto);
-        this.plataforma = plataforma;
+        setPlataforma(plataforma);
         setDiasArriendo(diasArriendo);
         setFechaArriendo(fechaArriendo);
-        this.estadoArriendo = estadoArriendo;
+        setEstadoArriendo(estadoArriendo);
         setPrecioPorDia(precioPorDia);
+        setCliente(cliente);
     }
 
     public String getID() {
@@ -29,6 +31,9 @@ public abstract class Renta implements Verificable{
     }
 
     public void setID(String ID) {
+        if (ID.isBlank()) {
+            throw new IllegalArgumentException("El ID no puede estar vacío");
+        }
         this.ID = ID;
     }
 
@@ -48,6 +53,9 @@ public abstract class Renta implements Verificable{
     }
 
     public void setPlataforma(String plataforma) {
+        if (plataforma.isBlank()){
+            throw new IllegalArgumentException("Debe escoger una plataforma");
+        }
         this.plataforma = plataforma;
     }
 
@@ -68,7 +76,10 @@ public abstract class Renta implements Verificable{
 
     public void setFechaArriendo(LocalDate fechaArriendo) {
         LocalDate fechaActual = LocalDate.now();
-        if (fechaArriendo.isAfter(fechaActual)){
+        if (fechaArriendo == null){
+            throw new IllegalArgumentException("Debe seleccionar una fecha");
+        }
+        if (!fechaArriendo.isBefore(fechaActual)){
             throw new IllegalArgumentException("La fecha no puede ser una después de la actual");
         }
         this.fechaArriendo = fechaArriendo;
@@ -79,6 +90,9 @@ public abstract class Renta implements Verificable{
     }
 
     public void setEstadoArriendo(String estadoArriendo) {
+        if (estadoArriendo.isBlank()){
+            throw new IllegalArgumentException("Ocurrió un error inesperado");
+        }
         this.estadoArriendo = estadoArriendo;
     }
 
@@ -91,6 +105,17 @@ public abstract class Renta implements Verificable{
             throw new IllegalArgumentException("El precio por día debe rondar entre los 1000 y los 50000");
         }
         this.precioPorDia = precioPorDia;
+    }
+
+    public Cliente getCliente() {
+        return cliente;
+    }
+
+    public void setCliente(Cliente cliente) {
+        if (cliente == null){
+            throw new IllegalArgumentException("Debe haber un cliente asociado");
+        }
+        this.cliente = cliente;
     }
 
     @Override

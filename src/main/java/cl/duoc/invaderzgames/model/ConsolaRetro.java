@@ -9,8 +9,8 @@ public class ConsolaRetro extends Renta {
     public ConsolaRetro() {
     }
 
-    public ConsolaRetro(String ID, String nombreProducto, String plataforma, int diasArriendo, LocalDate fechaArriendo, String estadoArriendo, int precioPorDia, int cantidadControles, String tipoCableado) {
-        super(ID, nombreProducto, plataforma, diasArriendo, fechaArriendo, estadoArriendo, precioPorDia);
+    public ConsolaRetro(String ID, String nombreProducto, String plataforma, int diasArriendo, LocalDate fechaArriendo, String estadoArriendo, int precioPorDia, int cantidadControles, String tipoCableado, Cliente cliente) {
+        super(ID, nombreProducto, plataforma, diasArriendo, fechaArriendo, estadoArriendo, precioPorDia, cliente);
         setCantidadControles(cantidadControles);
         this.tipoCableado = tipoCableado;
     }
@@ -31,6 +31,9 @@ public class ConsolaRetro extends Renta {
     }
 
     public void setTipoCableado(String tipoCableado) {
+        if (tipoCableado.isBlank()){
+            throw new IllegalArgumentException("Debe escoger un tipo de cableado de las opciones");
+        }
         this.tipoCableado = tipoCableado;
     }
 

@@ -11,11 +11,12 @@ public class Cliente {
 
     }
 
-    public Cliente(String rut, String nombreCompleto, String telefono, String correo, int numRentas) {
+    public Cliente(String rut, String nombreCompleto, String telefono, String correo) {
         setRut(rut);
         setNombreCompleto(nombreCompleto);
         setTelefono(telefono);
         setCorreo(correo);
+        numRentas++;
     }
 
     public String getRut() {

@@ -10,8 +10,8 @@ public class Videojuego extends Renta {
     public Videojuego() {
     }
 
-    public Videojuego(String ID, String nombreProducto, String plataforma, int diasArriendo, LocalDate fechaArriendo, String estadoArriendo, int precioPorDia, String formato, String genero, boolean incluyeManual) {
-        super(ID, nombreProducto, plataforma, diasArriendo, fechaArriendo, estadoArriendo, precioPorDia);
+    public Videojuego(String ID, String nombreProducto, String plataforma, int diasArriendo, LocalDate fechaArriendo, String estadoArriendo, int precioPorDia, String formato, String genero, boolean incluyeManual, Cliente cliente) {
+        super(ID, nombreProducto, plataforma, diasArriendo, fechaArriendo, estadoArriendo, precioPorDia, cliente);
         this.formato = formato;
         this.genero = genero;
         this.incluyeManual = incluyeManual;
@@ -22,6 +22,9 @@ public class Videojuego extends Renta {
     }
 
     public void setFormato(String formato) {
+        if (formato.isBlank()){
+            throw new IllegalArgumentException("Debe escoger un formato de los 2");
+        }
         this.formato = formato;
     }
 
@@ -30,6 +33,9 @@ public class Videojuego extends Renta {
     }
 
     public void setGenero(String genero) {
+        if (genero.isBlank()){
+            throw new IllegalArgumentException("Debe escoger un género de la lista");
+        }
         this.genero = genero;
     }
 

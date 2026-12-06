@@ -1,5 +1,6 @@
 package cl.duoc.invaderzgames.controller;
 
+import cl.duoc.invaderzgames.model.Cliente;
 import cl.duoc.invaderzgames.model.ConsolaRetro;
 import cl.duoc.invaderzgames.model.Renta;
 import cl.duoc.invaderzgames.model.Videojuego;
@@ -117,7 +118,14 @@ public class RentaController {
         });
 
         fieldTelefonoCliente.setOnMouseEntered(event -> {
+            labelMensaje.setText("El número de teléfono debe ser escrito todo junto");
+        });
+        fieldTelefonoCliente.setOnMouseExited(event -> {
+            labelMensaje.setText("");
+        });
 
+        buttonRegistrar.setOnMouseExited(event -> {
+            labelMensaje.setText("");
         });
     }
 
@@ -147,6 +155,19 @@ public class RentaController {
             LocalDate fecha = dateFechaArriendo.getValue();
             String estadoArriendo = "Reservado";
             int precio = Integer.parseInt(fieldPrecioDia.getText());
+            Cliente cli = null;
+            try {
+                String nomCli = fieldNomCliente.getText();
+                String rut = fieldRut.getText();
+                String correo = fieldCorreoCliente.getText();
+                String telefono = fieldTelefonoCliente.getText();
+
+                cli = new Cliente(rut,nomCli,correo,telefono);
+            }catch(NumberFormatException nfe){
+                labelMensaje.setText("Complete los campos del Cliente");
+            } catch (Exception e) {
+                throw new RuntimeException(e.getMessage());
+            }
             if (radioVideojuego.isSelected()) {
                 String formato = "";
                 if (radioCartucho.isSelected()) {
@@ -157,18 +178,24 @@ public class RentaController {
                 String genero = comboGenero.getValue();
                 boolean manual = checkManual.isSelected();
 
-                r = new Videojuego(id, nom, plataforma, diasArriendo, fecha, estadoArriendo, precio, formato, genero, manual);
+                r = new Videojuego(id, nom, plataforma, diasArriendo, fecha, estadoArriendo, precio, formato, genero, manual, cli);
             } else if (radioConsola.isSelected()) {
                 int numControles = Integer.parseInt(fieldNumControles.getText());
                 String cableado = comboTipoCableado.getValue();
 
-                r = new ConsolaRetro(id, nom, plataforma, diasArriendo, fecha, estadoArriendo, precio, numControles, cableado);
+                r = new ConsolaRetro(id, nom, plataforma, diasArriendo, fecha, estadoArriendo, precio, numControles, cableado, cli);
             }
 
+
             //Esto se cambiará después
-            rentas.add(r);
+            boolean seManda = rentas.add(r);
+            if (seManda){
+                mostrarMensaje("Renta Agregada a la lista");
+            }
+        } catch (NumberFormatException nfe){
+            labelMensaje.setText("Complete todos los campos");
         } catch (Exception e) {
-            mostrarMensaje(e.getMessage());
+            labelMensaje.setText(e.getMessage());
         }
     }
 }
