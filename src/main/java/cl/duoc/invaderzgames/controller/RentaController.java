@@ -92,12 +92,15 @@ public class RentaController {
 
     ArrayList<Renta> rentas = new ArrayList<>();
 
-    private void initialize() {
-        if (radioVideojuego.isSelected()) {
-            anchorConsola.setDisable(true);
-        } else if (radioConsola.isSelected()) {
+    public void initialize() {
+        radioConsola.setOnAction(event -> {
+            anchorConsola.setDisable(false);
             anchorVideojuego.setDisable(true);
-        }
+        });
+        radioVideojuego.setOnAction(event -> {
+            anchorConsola.setDisable(true);
+            anchorVideojuego.setDisable(false);
+        });
         comboPlataforma.getItems().addAll("SNES", "Mega Drive", "Nintendo NES", "GameBoy Color", "Atari 5200");
         comboGenero.getItems().addAll("Plataformas", "Acción", "RPG", "Lucha", "Deportes");
         comboTipoCableado.getItems().addAll("AV Compuesto", "HDMI Adaptado", "RF");
