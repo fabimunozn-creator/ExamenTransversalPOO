@@ -109,11 +109,15 @@ public class RentaController {
         comboGenero.getItems().addAll("Plataformas", "Acción", "RPG", "Lucha", "Deportes");
         comboTipoCableado.getItems().addAll("AV Compuesto", "HDMI Adaptado", "RF");
 
-        fieldRut.setOnMouseEntered(event -> {
+        fieldRut.setOnMouseEntered(event -> { //Esto anteriormente también se descubrió con los Snippets
             labelMensaje.setText("El RUT debe ser escrito sin guiones ni puntos");
         }); //Esto se descubrió con los Snippets de recomendación y se probó
         fieldRut.setOnMouseExited(event -> {
             labelMensaje.setText("");
+        });
+
+        fieldTelefonoCliente.setOnMouseEntered(event -> {
+
         });
     }
 
