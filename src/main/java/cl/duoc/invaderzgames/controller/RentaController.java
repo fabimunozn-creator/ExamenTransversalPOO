@@ -1,11 +1,14 @@
 package cl.duoc.invaderzgames.controller;
 
+import cl.duoc.invaderzgames.model.ConsolaRetro;
 import cl.duoc.invaderzgames.model.Renta;
+import cl.duoc.invaderzgames.model.Videojuego;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.AnchorPane;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 
 public class RentaController {
@@ -108,14 +111,43 @@ public class RentaController {
 
     }
 
-    private void mostrarMensaje(){
+    private void mostrarMensaje(String message){
 
     }
 
     @FXML
     protected void registrarRenta() {
-        Renta r;
+        try {
+            Renta r;
 
+            String nom = fieldNomProducto.getText();
+            String plataforma = comboPlataforma.getValue();
+            int diasArriendo = Integer.parseInt(fieldDiasArriendo.getText());
+            LocalDate fecha = dateFechaArriendo.getValue();
+            String estadoArriendo = "Reservado";
+            int precio = Integer.parseInt(fieldPrecioDia.getText());
+            if (radioVideojuego.isSelected()) {
+                String formato = "";
+                if (radioCartucho.isSelected()) {
+                    formato = "Cartucho";
+                }else if (radioDisco.isSelected()){
+                    formato = "Disco";
+                }
+                String genero = comboGenero.getValue();
+                boolean manual = checkManual.isSelected();
 
+                r = new Videojuego(nom, plataforma, diasArriendo, fecha, estadoArriendo, precio, formato, genero, manual);
+            } else if (radioConsola.isSelected()) {
+                int numControles = Integer.parseInt(fieldNumControles.getText());
+                String cableado = comboTipoCableado.getValue();
+
+                r = new ConsolaRetro(nom, plataforma, diasArriendo, fecha, estadoArriendo, precio, numControles, cableado);
+            }
+
+            //Esto se cambiará después
+
+        } catch (Exception e) {
+            mostrarMensaje(e.getMessage());
+        }
     }
 }

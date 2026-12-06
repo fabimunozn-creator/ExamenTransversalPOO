@@ -171,8 +171,8 @@
                         <Font name="Arial Narrow" size="19.0" />
                      </font>
                   </Label>
-                  <ComboBox fx:id="comboEstadoArriendo" disable="true" layoutX="301.0" layoutY="148.0" prefHeight="29.0" prefWidth="139.0" style="-fx-background-color: #22451a; -fx-border-color: #567e41; -fx-border-radius: 5; -fx-border-width: 3; -fx-text-base-color: #567e41; -fx-font-family: Arial; -fx-font-style: Narrow;" />
-                  <Label disable="true" layoutX="303.0" layoutY="126.0" text="Estado Arriendo" textFill="#b2f569">
+                  <ComboBox fx:id="comboEstadoArriendo" disable="true" layoutX="301.0" layoutY="148.0" prefHeight="29.0" prefWidth="139.0" style="-fx-background-color: #22451a; -fx-border-color: #567e41; -fx-border-radius: 5; -fx-border-width: 3; -fx-text-base-color: #567e41; -fx-font-family: Arial; -fx-font-style: Narrow;" visible="false" />
+                  <Label disable="true" layoutX="303.0" layoutY="126.0" text="Estado Arriendo" textFill="#b2f569" visible="false">
                      <font>
                         <Font name="Arial Narrow" size="19.0" />
                      </font>
