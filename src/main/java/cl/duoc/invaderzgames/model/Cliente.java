@@ -29,7 +29,7 @@ public class Cliente {
         boolean noTieneSoloNumeros = true;
         //A continuación viene un código que fue sacado de https://medium.com/@AlexanderObregon/checking-if-text-contains-only-numbers-in-java-0cbca63ba3bc
         for (int i = 0; i < rut.length()-1-1; i++){
-            if (Character.isDigit(rut.charAt(i))) { //Se comprueba que el caracter dentro del rut
+            if (Character.isDigit(rut.charAt(i))) { //Se comprueba que el caracter dentro del rut sea un dígito, con los 8 primeros caracteres
                 noTieneSoloNumeros = false;
             }
         }
@@ -75,6 +75,15 @@ public class Cliente {
     }
 
     public void setCorreo(String correo) {
+        for (int i = 1; i < correo.length(); i++){
+            int i2 = 0;
+            if(i > 1) {
+                i2 = i-1;
+            }
+            if (correo.charAt(i) != '@'){
+                throw new IllegalArgumentException("");
+            }
+        }
         this.correo = correo;
     }
 
