@@ -75,15 +75,42 @@ public class Cliente {
     }
 
     public void setCorreo(String correo) {
-        for (int i = 1; i < correo.length(); i++){
-            int i2 = 0;
-            if(i > 1) {
-                i2 = i-1;
-            }
-            if (correo.charAt(i) != '@'){
-                throw new IllegalArgumentException("");
+        if (correo.isBlank()){
+            throw new IllegalArgumentException("El correo no debe estar vacío");
+        }
+
+        correo = correo.trim();
+
+        if (correo.length() > 320){
+            throw new IllegalArgumentException("El correo no puede ser mayor a 20");
+        }
+
+        //Uso del contain
+        if (correo.contains(" ")){
+            throw new IllegalArgumentException("El correo no puede tener espacios");
+        }
+
+        int numArrobas = 0;
+        for (int i = 0; i < correo.length(); i++){
+            if(correo.charAt(i) == '@'){
+                numArrobas++;
             }
         }
+        if (numArrobas != 1){
+            throw new IllegalArgumentException("No puede haber más de 2 arrobas");
+        }
+
+        for (int i = 0; i < correo.length(); i++){
+            if(correo.charAt(i) == '@'){
+                if (i == 0){
+                    throw new IllegalArgumentException("El correo debe tener un nombre de usuario");
+                } else if (i == correo.length()-1) {
+                    throw new IllegalArgumentException("El correo debe tener un dominio");
+                }
+            }
+        }
+        //Por definir, en desarrollo
+
         this.correo = correo;
     }
 
