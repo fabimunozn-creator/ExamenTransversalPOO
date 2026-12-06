@@ -23,7 +23,7 @@ public class Cliente {
     }
 
     public void setRUT(String RUT) {
-        this.RUT = RUT;
+        
     }
 
     public String getNombreCompleto() {
@@ -31,6 +31,9 @@ public class Cliente {
     }
 
     public void setNombreCompleto(String nombreCompleto) {
+        if (nombreCompleto.trim().isBlank()){
+            throw new IllegalArgumentException("El nombre no puede estar en blanco");
+        }
         this.nombreCompleto = nombreCompleto;
     }
 

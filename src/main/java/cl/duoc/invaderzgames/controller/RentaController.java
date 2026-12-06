@@ -14,6 +14,8 @@ import java.util.ArrayList;
 public class RentaController {
 
     @FXML
+    private Label labelMensaje;
+    @FXML
     private AnchorPane anchorConsola;
     @FXML
     private AnchorPane anchorVideojuego;
@@ -106,6 +108,13 @@ public class RentaController {
         comboPlataforma.getItems().addAll("SNES", "Mega Drive", "Nintendo NES", "GameBoy Color", "Atari 5200");
         comboGenero.getItems().addAll("Plataformas", "Acción", "RPG", "Lucha", "Deportes");
         comboTipoCableado.getItems().addAll("AV Compuesto", "HDMI Adaptado", "RF");
+
+        fieldRut.setOnMouseEntered(event -> {
+            labelMensaje.setText("El RUT debe ser escrito sin guiones ni puntos");
+        }); //Esto se descubrió con los Snippets de recomendación y se probó
+        fieldRut.setOnMouseExited(event -> {
+            labelMensaje.setText("");
+        });
     }
 
     private void cargarTabla(){
