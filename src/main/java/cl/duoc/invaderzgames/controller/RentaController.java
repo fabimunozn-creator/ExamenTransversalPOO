@@ -96,10 +96,12 @@ public class RentaController {
         radioConsola.setOnAction(event -> {
             anchorConsola.setDisable(false);
             anchorVideojuego.setDisable(true);
+            fieldID.setText("CON-");
         });
         radioVideojuego.setOnAction(event -> {
             anchorConsola.setDisable(true);
             anchorVideojuego.setDisable(false);
+            fieldID.setText("JUE-");
         });
         comboPlataforma.getItems().addAll("SNES", "Mega Drive", "Nintendo NES", "GameBoy Color", "Atari 5200");
         comboGenero.getItems().addAll("Plataformas", "Acción", "RPG", "Lucha", "Deportes");
@@ -125,6 +127,7 @@ public class RentaController {
         try {
             Renta r = null;
 
+            String id = fieldID.getText();
             String nom = fieldNomProducto.getText();
             String plataforma = comboPlataforma.getValue();
             int diasArriendo = Integer.parseInt(fieldDiasArriendo.getText());
@@ -141,12 +144,12 @@ public class RentaController {
                 String genero = comboGenero.getValue();
                 boolean manual = checkManual.isSelected();
 
-                r = new Videojuego(nom, plataforma, diasArriendo, fecha, estadoArriendo, precio, formato, genero, manual);
+                r = new Videojuego(id, nom, plataforma, diasArriendo, fecha, estadoArriendo, precio, formato, genero, manual);
             } else if (radioConsola.isSelected()) {
                 int numControles = Integer.parseInt(fieldNumControles.getText());
                 String cableado = comboTipoCableado.getValue();
 
-                r = new ConsolaRetro(nom, plataforma, diasArriendo, fecha, estadoArriendo, precio, numControles, cableado);
+                r = new ConsolaRetro(id, nom, plataforma, diasArriendo, fecha, estadoArriendo, precio, numControles, cableado);
             }
 
             //Esto se cambiará después

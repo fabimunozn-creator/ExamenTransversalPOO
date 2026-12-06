@@ -9,8 +9,8 @@ public class ConsolaRetro extends Renta {
     public ConsolaRetro() {
     }
 
-    public ConsolaRetro(String nombreProducto, String plataforma, int diasArriendo, LocalDate fechaArriendo, String estadoArriendo, int precioPorDia, int cantidadControles, String tipoCableado) {
-        super(nombreProducto, plataforma, diasArriendo, fechaArriendo, estadoArriendo, precioPorDia);
+    public ConsolaRetro(String ID, String nombreProducto, String plataforma, int diasArriendo, LocalDate fechaArriendo, String estadoArriendo, int precioPorDia, int cantidadControles, String tipoCableado) {
+        super(ID, nombreProducto, plataforma, diasArriendo, fechaArriendo, estadoArriendo, precioPorDia);
         setCantidadControles(cantidadControles);
         this.tipoCableado = tipoCableado;
     }
