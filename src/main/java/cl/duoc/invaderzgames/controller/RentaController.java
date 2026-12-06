@@ -112,13 +112,15 @@ public class RentaController {
     }
 
     private void mostrarMensaje(String message){
-
+        Alert alerta = new Alert(Alert.AlertType.INFORMATION);
+        alerta.setContentText(message);
+        alerta.show();
     }
 
     @FXML
     protected void registrarRenta() {
         try {
-            Renta r;
+            Renta r = null;
 
             String nom = fieldNomProducto.getText();
             String plataforma = comboPlataforma.getValue();
@@ -145,7 +147,7 @@ public class RentaController {
             }
 
             //Esto se cambiará después
-
+            rentas.add(r);
         } catch (Exception e) {
             mostrarMensaje(e.getMessage());
         }
