@@ -4,11 +4,24 @@ import cl.duoc.invaderzgames.model.Renta;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.scene.layout.AnchorPane;
 
 import java.util.ArrayList;
 
 public class RentaController {
 
+    @FXML
+    private AnchorPane anchorConsola;
+    @FXML
+    private AnchorPane anchorVideojuego;
+    @FXML
+    private RadioButton radioCartucho;
+    @FXML
+    private RadioButton radioDisco;
+    @FXML
+    private RadioButton radioVideojuego;
+    @FXML
+    private RadioButton radioConsola;
     @FXML
     private Label labelJuegosActivos;
     @FXML
@@ -76,8 +89,15 @@ public class RentaController {
 
     ArrayList<Renta> rentas = new ArrayList<>();
 
-    private void initialize(){
-        if
+    private void initialize() {
+        if (radioVideojuego.isSelected()) {
+            anchorConsola.setDisable(true);
+        } else if (radioConsola.isSelected()) {
+            anchorVideojuego.setDisable(true);
+        }
+        comboPlataforma.getItems().addAll("SNES", "Mega Drive", "Nintendo NES", "GameBoy Color", "Atari 5200");
+        comboGenero.getItems().addAll("Plataformas", "Acción", "RPG", "Lucha", "Deportes");
+        comboTipoCableado.getItems().addAll("AV Compuesto", "HDMI Adaptado", "RF");
     }
 
     private void cargarTabla(){
@@ -94,6 +114,8 @@ public class RentaController {
 
     @FXML
     protected void registrarRenta() {
+        Renta r;
+
 
     }
 }

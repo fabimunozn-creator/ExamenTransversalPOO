@@ -44,7 +44,7 @@
          <center>
             <Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="690.0" prefWidth="468.0" style="-fx-border-color: #567e41; -fx-border-width: 9; -fx-border-radius: 15;" BorderPane.alignment="CENTER">
                <children>
-                  <AnchorPane disable="true" layoutX="26.0" layoutY="194.0" prefHeight="137.0" prefWidth="417.0" style="-fx-border-color: #567e41; -fx-border-radius: 5; -fx-border-width: 3; -fx-opacity: 1;">
+                  <AnchorPane fx:id="anchorVideojuego" disable="true" layoutX="26.0" layoutY="194.0" prefHeight="137.0" prefWidth="417.0" style="-fx-border-color: #567e41; -fx-border-radius: 5; -fx-border-width: 3; -fx-opacity: 1;">
                      <children>
                         <Label alignment="CENTER" layoutX="113.0" layoutY="-11.0" prefHeight="22.0" prefWidth="191.0" style="-fx-background-color: #22451a; -fx-opacity: 1;" text="Videojuego" textFill="#b2f569">
                            <font>
@@ -171,13 +171,13 @@
                         <Font name="Arial Narrow" size="19.0" />
                      </font>
                   </Label>
-                  <ComboBox fx:id="comboEstadoArriendo" layoutX="301.0" layoutY="148.0" prefHeight="29.0" prefWidth="139.0" style="-fx-background-color: #22451a; -fx-border-color: #567e41; -fx-border-radius: 5; -fx-border-width: 3; -fx-text-base-color: #567e41; -fx-font-family: Arial; -fx-font-style: Narrow;" />
-                  <Label layoutX="303.0" layoutY="126.0" text="Estado Arriendo" textFill="#b2f569">
+                  <ComboBox fx:id="comboEstadoArriendo" disable="true" layoutX="301.0" layoutY="148.0" prefHeight="29.0" prefWidth="139.0" style="-fx-background-color: #22451a; -fx-border-color: #567e41; -fx-border-radius: 5; -fx-border-width: 3; -fx-text-base-color: #567e41; -fx-font-family: Arial; -fx-font-style: Narrow;" />
+                  <Label disable="true" layoutX="303.0" layoutY="126.0" text="Estado Arriendo" textFill="#b2f569">
                      <font>
                         <Font name="Arial Narrow" size="19.0" />
                      </font>
                   </Label>
-                  <AnchorPane disable="true" layoutX="26.0" layoutY="346.0" prefHeight="51.0" prefWidth="417.0" style="-fx-border-color: #567e41; -fx-border-radius: 5; -fx-border-width: 3; -fx-opacity: 1;">
+                  <AnchorPane fx:id="anchorConsola" disable="true" layoutX="26.0" layoutY="346.0" prefHeight="51.0" prefWidth="417.0" style="-fx-border-color: #567e41; -fx-border-radius: 5; -fx-border-width: 3; -fx-opacity: 1;">
                      <children>
                         <Label alignment="CENTER" layoutX="114.0" layoutY="-11.0" prefHeight="22.0" prefWidth="190.0" style="-fx-background-color: #22451a; -fx-opacity: 1;" text="Consola Retro" textFill="#b2f569">
                            <font>
