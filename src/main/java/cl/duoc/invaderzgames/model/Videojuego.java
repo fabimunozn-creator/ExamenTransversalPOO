@@ -12,9 +12,9 @@ public class Videojuego extends Renta {
 
     public Videojuego(String ID, String nombreProducto, String plataforma, int diasArriendo, LocalDate fechaArriendo, String estadoArriendo, int precioPorDia, String formato, String genero, boolean incluyeManual, Cliente cliente) {
         super(ID, nombreProducto, plataforma, diasArriendo, fechaArriendo, estadoArriendo, precioPorDia, cliente);
-        this.formato = formato;
-        this.genero = genero;
-        this.incluyeManual = incluyeManual;
+        setFormato(formato);
+        setGenero(genero);
+        setIncluyeManual(incluyeManual);
     }
 
     public String getFormato() {

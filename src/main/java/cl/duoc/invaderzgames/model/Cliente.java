@@ -66,6 +66,7 @@ public class Cliente {
     }
 
     public void setTelefono(String telefono) {
+        telefono = telefono.trim();
         if (telefono.length() != 9){
             throw new IllegalArgumentException("El telefono debe tener 9 dígitos");
         }

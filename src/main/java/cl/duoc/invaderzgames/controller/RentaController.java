@@ -147,9 +147,6 @@ public class RentaController {
     protected void registrarRenta() {
         try {
             Renta r = null;
-            Cliente cli = null;
-            String telefono = fieldTelefonoCliente.getText();
-            System.out.println(telefono.length());
 
             String id = fieldID.getText();
             String nom = fieldNomProducto.getText();
@@ -164,8 +161,11 @@ public class RentaController {
                 String nomCli = fieldNomCliente.getText();
                 String correo = fieldCorreoCliente.getText();
 
+                Cliente cli = null;
+                String telefono = fieldTelefonoCliente.getText();
+                System.out.println(telefono.length());
 
-                cli = new Cliente(rut,nomCli,correo,telefono);
+                cli = new Cliente(rut,nomCli,telefono,correo);
             /*}catch(NumberFormatException nfe){
                 labelMensaje.setText("Complete los campos del Cliente");
             } catch (Exception e) {
