@@ -3,7 +3,7 @@ package cl.duoc.invaderzgames.model;
 import java.time.LocalDate;
 
 public abstract class Renta implements Verificable{
-    protected String ID;
+    protected String id;
     protected String nombreProducto;
     protected String plataforma;
     protected int diasArriendo;
@@ -15,8 +15,8 @@ public abstract class Renta implements Verificable{
     public Renta() {
     }
 
-    public Renta(String ID, String nombreProducto, String plataforma, int diasArriendo, LocalDate fechaArriendo, String estadoArriendo, int precioPorDia, Cliente cliente) {
-        setID(ID);
+    public Renta(String id, String nombreProducto, String plataforma, int diasArriendo, LocalDate fechaArriendo, String estadoArriendo, int precioPorDia, Cliente cliente) {
+        setId(id);
         setNombreProducto(nombreProducto);
         setPlataforma(plataforma);
         setDiasArriendo(diasArriendo);
@@ -26,15 +26,15 @@ public abstract class Renta implements Verificable{
         setCliente(cliente);
     }
 
-    public String getID() {
-        return ID;
+    public String getId() {
+        return id;
     }
 
-    public void setID(String ID) {
-        if (ID.isBlank()) {
+    public void setId(String id) {
+        if (id.isBlank()) {
             throw new IllegalArgumentException("El ID no puede estar vacío");
         }
-        this.ID = ID;
+        this.id = id;
     }
 
     public String getNombreProducto() {
@@ -131,4 +131,13 @@ public abstract class Renta implements Verificable{
     }
 
     public abstract double calcularCosto();
+
+    public String getTipo(){
+        String tipo = getClass().getSimpleName();
+        return tipo;
+    }
+
+    public double getTotal(){
+        return calcularCosto();
+    }
 }

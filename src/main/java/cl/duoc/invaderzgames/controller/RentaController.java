@@ -4,9 +4,12 @@ import cl.duoc.invaderzgames.model.Cliente;
 import cl.duoc.invaderzgames.model.ConsolaRetro;
 import cl.duoc.invaderzgames.model.Renta;
 import cl.duoc.invaderzgames.model.Videojuego;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.AnchorPane;
 
 import java.time.LocalDate;
@@ -95,7 +98,29 @@ public class RentaController {
 
     ArrayList<Renta> rentas = new ArrayList<>();
 
+    private void cargarTabla(){
+        colID.setCellValueFactory(new PropertyValueFactory<>("id"));
+        colTipo.setCellValueFactory(new PropertyValueFactory<>("tipo"));
+        colProducto.setCellValueFactory(new PropertyValueFactory<>("nombreProducto"));
+        colPlataforma.setCellValueFactory(new PropertyValueFactory<>("plataforma"));
+        colDetalles.setCellValueFactory(new PropertyValueFactory<>("detalles"));
+        colCliente.setCellValueFactory(new PropertyValueFactory<>("nombreCompleto"));
+        colDias.setCellValueFactory(new PropertyValueFactory<>("diasArriendo"));
+        colTotal.setCellValueFactory(new PropertyValueFactory<>("total"));
+        colEstado.setCellValueFactory(new PropertyValueFactory<>("estadoArriendo"));
+        colButton.setCellValueFactory(new PropertyValueFactory<>("boton"));
+
+        ObservableList<Renta> datos = FXCollections.observableArrayList(rentas);
+        tableRentas.setItems(datos);
+    }
+
     public void initialize() {
+        Cliente cliente = new Cliente("985896895","Daniel López","988452478","danilopez@gmail.com");
+        ConsolaRetro cr = new ConsolaRetro("CON-0001","Consola SNES","SNES",1,LocalDate.of(2001,2,27), "Reservado", 11111, 2, "RF", cliente);
+        rentas.add(cr);
+
+        cargarTabla();
+
         radioConsola.setOnAction(event -> {
             anchorConsola.setDisable(false);
             anchorVideojuego.setDisable(true);
@@ -181,10 +206,6 @@ public class RentaController {
         */
     }
 
-    private void cargarTabla(){
-
-    }
-
     private void limpiar(){
         fieldID.setText("");
         fieldTelefonoCliente.setText("");
@@ -237,7 +258,6 @@ public class RentaController {
                 Cliente cli = null;
                 String telefono = fieldTelefonoCliente.getText();
                 System.out.println(telefono.length());
-
                 cli = new Cliente(rut,nomCli,telefono,correo);
             /*}catch(NumberFormatException nfe){
                 labelMensaje.setText("Complete los campos del Cliente");
@@ -267,6 +287,7 @@ public class RentaController {
             //Esto se cambiará después
             boolean seManda = rentas.add(r);
             limpiar();
+            cargarTabla();
             if (seManda){
                 mostrarMensaje("Renta Agregada a la lista");
             }

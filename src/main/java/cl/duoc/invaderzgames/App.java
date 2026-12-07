@@ -1,5 +1,7 @@
 package cl.duoc.invaderzgames;
 
+import cl.duoc.invaderzgames.model.ConsolaRetro;
+import cl.duoc.invaderzgames.model.Renta;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;

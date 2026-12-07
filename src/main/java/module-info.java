@@ -7,6 +7,10 @@ module cl.duoc.invaderzgames {
 
     opens cl.duoc.invaderzgames to javafx.fxml;
     exports cl.duoc.invaderzgames;
-    exports cl.duoc.invaderzgames.controller;
+
     opens cl.duoc.invaderzgames.controller to javafx.fxml;
+    exports cl.duoc.invaderzgames.controller;
+
+    opens cl.duoc.invaderzgames.model to javafx.fxml;
+    exports cl.duoc.invaderzgames.model;
 }
