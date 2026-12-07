@@ -130,56 +130,54 @@ public class RentaController {
             labelMensaje.setText("");
         });
 
-        Renta rentaEjemplo = null;
-        Cliente clienteEjemplo = new Cliente(fieldRut.getText(),fieldNomCliente.getText(),fieldTelefonoCliente.getText(),fieldCorreoCliente.getText());
 
-        if (rentaEjemplo instanceof ConsolaRetro cr) {
-            cr = new ConsolaRetro(
-                    /*public ConsolaRetro(String ID,
-                    String nombreProducto,
-                    String plataforma,
-                    int diasArriendo,
-                    LocalDate fechaArriendo,
-                    String estadoArriendo,
-                    int precioPorDia,
-                    int cantidadControles, String tipoCableado, Cliente cliente) {
-                     */
+        labelCostoFinal.setOnMouseEntered(event -> {
+            try {
+                Renta rentaEjemplo = null;
+                Cliente clienteEjemplo = new Cliente("999999999","No Name","999999999","example@correo.com");
+                if (rentaEjemplo instanceof ConsolaRetro cr) {
+                    cr = new ConsolaRetro(
+                            fieldID.getText(),
+                            comboPlataforma.getValue(),
+                            comboPlataforma.getValue(),
+                            Integer.parseInt(fieldDiasArriendo.getText()),
+                            dateFechaArriendo.getValue(),
+                            "Reservado",
+                            Integer.parseInt(fieldPrecioDia.getText()),
+                            Integer.parseInt(fieldNumControles.getText()),
+                            comboTipoCableado.getValue(),
+                            clienteEjemplo
+                    );
+                    labelCostoFinal.setText("$" + cr.calcularCosto());
+                } else if (rentaEjemplo instanceof Videojuego vj) {
+                    String formato = "";
+                    if (radioCartucho.isSelected()) {
+                        formato = "Cartucho";
+                    } else if (radioDisco.isSelected()) {
+                        formato = "Disco";
+                    }
 
-                    fieldID.getText(),
-                    comboPlataforma.getValue(),
-                    comboPlataforma.getValue(),
-                    Integer.parseInt(fieldDiasArriendo.getText()),
-                    dateFechaArriendo.getValue(),
-                    "Reservado",
-                    Integer.parseInt(fieldPrecioDia.getText()),
-                    Integer.parseInt(fieldNumControles.getText()),
-                    comboTipoCableado.getValue(),
-                    clienteEjemplo
-            );
-        } else if (rentaEjemplo instanceof Videojuego vj) {
-            String formato = "";
-            if (radioCartucho.isSelected()){
-                formato = "Cartucho";
-            } else if (radioDisco.isSelected()) {
-                formato = "Disco";
+                    vj = new Videojuego(
+                            fieldID.getText(),
+                            fieldNomProducto.getText(),
+                            comboPlataforma.getValue(),
+                            Integer.parseInt(fieldDiasArriendo.getText()),
+                            dateFechaArriendo.getValue(),
+                            "Reservado",
+                            Integer.parseInt(fieldPrecioDia.getText()),
+                            formato,
+                            comboGenero.getValue(),
+                            checkManual.isSelected(),
+                            clienteEjemplo
+                    );
+                    labelCostoFinal.setText("$" + vj.calcularCosto());
+                }
+                labelCostoFinal.setText(rentaEjemplo.calcularCosto()+"");
+            } catch (Exception e) {
+                labelCostoFinal.setText("$xxxx");
             }
+        });
 
-            vj = new Videojuego(
-                    /*public Videojuego(String ID, String nombreProducto, String plataforma, int diasArriendo, LocalDate fechaArriendo, String estadoArriendo, int precioPorDia,
-                    String formato, String genero, boolean incluyeManual, Cliente cliente) {*/
-                    fieldID.getText(),
-                    fieldNomProducto.getText(),
-                    comboPlataforma.getValue(),
-                    Integer.parseInt(fieldDiasArriendo.getText()),
-                    dateFechaArriendo.getValue(),
-                    "Reservado",
-                    Integer.parseInt(fieldPrecioDia.getText()),
-                    formato,
-                    comboGenero.getValue(),
-                    checkManual.isSelected(),
-                    clienteEjemplo
-            );
-        }
     }
 
     private void cargarTabla(){
