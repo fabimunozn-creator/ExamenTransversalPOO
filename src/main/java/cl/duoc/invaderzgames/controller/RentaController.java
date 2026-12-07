@@ -130,11 +130,12 @@ public class RentaController {
             labelMensaje.setText("");
         });
 
-
+        /*
+        Cliente clienteEjemplo = new Cliente("999999999","No Name","999999999","example@correo.com");
         labelCostoFinal.setOnMouseEntered(event -> {
             try {
+
                 Renta rentaEjemplo = null;
-                Cliente clienteEjemplo = new Cliente("999999999","No Name","999999999","example@correo.com");
                 if (rentaEjemplo instanceof ConsolaRetro cr) {
                     cr = new ConsolaRetro(
                             fieldID.getText(),
@@ -172,12 +173,12 @@ public class RentaController {
                     );
                     labelCostoFinal.setText("$" + vj.calcularCosto());
                 }
-                labelCostoFinal.setText(rentaEjemplo.calcularCosto()+"");
+
             } catch (Exception e) {
                 labelCostoFinal.setText("$xxxx");
             }
         });
-
+        */
     }
 
     private void cargarTabla(){
