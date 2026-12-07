@@ -134,7 +134,29 @@ public class RentaController {
     }
 
     private void limpiar(){
+        fieldID.setText("");
+        fieldTelefonoCliente.setText("");
+        fieldRut.setText("");
+        fieldNomProducto.setText("");
+        fieldCorreoCliente.setText("");
+        fieldDiasArriendo.setText("");
+        fieldNomCliente.setText("");
+        fieldNumControles.setText("");
+        fieldPrecioDia.setText("");
 
+        checkManual.setSelected(false);
+
+        radioVideojuego.setSelected(false);
+        radioConsola.setSelected(false);
+        radioDisco.setSelected(false);
+        radioCartucho.setSelected(false);
+
+        anchorVideojuego.setDisable(true);
+        anchorConsola.setDisable(true);
+
+        comboTipoCableado.setValue(null);
+        comboGenero.setValue(null);
+        comboPlataforma.setValue(null);
     }
 
     private void mostrarMensaje(String message){
@@ -192,6 +214,7 @@ public class RentaController {
 
             //Esto se cambiará después
             boolean seManda = rentas.add(r);
+            limpiar();
             if (seManda){
                 mostrarMensaje("Renta Agregada a la lista");
             }
