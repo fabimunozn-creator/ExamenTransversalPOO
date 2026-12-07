@@ -99,12 +99,12 @@ public class RentaController {
         radioConsola.setOnAction(event -> {
             anchorConsola.setDisable(false);
             anchorVideojuego.setDisable(true);
-            fieldID.setText("CON-");
+            fieldID.setText("CON-"+"0000");
         });
         radioVideojuego.setOnAction(event -> {
             anchorConsola.setDisable(true);
             anchorVideojuego.setDisable(false);
-            fieldID.setText("JUE-");
+            fieldID.setText("JUE-"+"0000");
         });
         comboPlataforma.getItems().addAll("SNES", "Mega Drive", "Nintendo NES", "GameBoy Color", "Atari 5200");
         comboGenero.getItems().addAll("Plataformas", "Acción", "RPG", "Lucha", "Deportes");
@@ -147,6 +147,9 @@ public class RentaController {
     protected void registrarRenta() {
         try {
             Renta r = null;
+            Cliente cli = null;
+            String telefono = fieldTelefonoCliente.getText();
+            System.out.println(telefono.length());
 
             String id = fieldID.getText();
             String nom = fieldNomProducto.getText();
@@ -155,19 +158,19 @@ public class RentaController {
             LocalDate fecha = dateFechaArriendo.getValue();
             String estadoArriendo = "Reservado";
             int precio = Integer.parseInt(fieldPrecioDia.getText());
-            Cliente cli = null;
-            try {
-                String nomCli = fieldNomCliente.getText();
+
+            //try {
                 String rut = fieldRut.getText();
+                String nomCli = fieldNomCliente.getText();
                 String correo = fieldCorreoCliente.getText();
-                String telefono = fieldTelefonoCliente.getText();
+
 
                 cli = new Cliente(rut,nomCli,correo,telefono);
-            }catch(NumberFormatException nfe){
+            /*}catch(NumberFormatException nfe){
                 labelMensaje.setText("Complete los campos del Cliente");
             } catch (Exception e) {
                 throw new RuntimeException(e.getMessage());
-            }
+            }*/
             if (radioVideojuego.isSelected()) {
                 String formato = "";
                 if (radioCartucho.isSelected()) {

@@ -27,6 +27,10 @@ public class Cliente {
         if (rut.length() != 9){
             throw new IllegalArgumentException("El rut debe tener sí o sí 9 dígitos");
         }
+
+        /*
+
+
         boolean noTieneSoloNumeros = true;
         //A continuación viene un código que fue sacado de https://medium.com/@AlexanderObregon/checking-if-text-contains-only-numbers-in-java-0cbca63ba3bc
         for (int i = 0; i < rut.length()-1-1; i++){
@@ -42,6 +46,8 @@ public class Cliente {
         || !(ultimoNumero == 'k' || ultimoNumero == 'K')){
             throw new IllegalArgumentException("El último dígito debe ser un dígito o una k");
         }
+        */
+        this.rut = rut;
     }
 
     public String getNombreCompleto() {
@@ -63,11 +69,13 @@ public class Cliente {
         if (telefono.length() != 9){
             throw new IllegalArgumentException("El telefono debe tener 9 dígitos");
         }
+        /*
         for (int i = 0; i < telefono.length()-1; i++){
             if (Character.isLetter(telefono.charAt(i) )){
-                throw new IllegalArgumentException("El teléfono no puede tener dígitos");
+                throw new IllegalArgumentException("El teléfono no puede tener letras");
             }
         }
+         */
         this.telefono = telefono;
     }
 
@@ -82,6 +90,7 @@ public class Cliente {
 
         correo = correo.trim();
 
+        /*
         if (correo.length() > 320){
             throw new IllegalArgumentException("El correo no puede ser mayor a 20");
         }
@@ -110,6 +119,8 @@ public class Cliente {
                 }
             }
         }
+
+         */
         //Por definir, en desarrollo
 
         this.correo = correo;
