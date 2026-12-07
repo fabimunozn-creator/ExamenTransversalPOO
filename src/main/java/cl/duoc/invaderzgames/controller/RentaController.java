@@ -100,11 +100,13 @@ public class RentaController {
             anchorConsola.setDisable(false);
             anchorVideojuego.setDisable(true);
             fieldID.setText("CON-"+"0000");
+            fieldNomProducto.setDisable(true);
         });
         radioVideojuego.setOnAction(event -> {
             anchorConsola.setDisable(true);
             anchorVideojuego.setDisable(false);
             fieldID.setText("JUE-"+"0000");
+            fieldNomProducto.setDisable(false);
         });
         comboPlataforma.getItems().addAll("SNES", "Mega Drive", "Nintendo NES", "GameBoy Color", "Atari 5200");
         comboGenero.getItems().addAll("Plataformas", "Acción", "RPG", "Lucha", "Deportes");
@@ -127,6 +129,57 @@ public class RentaController {
         buttonRegistrar.setOnMouseExited(event -> {
             labelMensaje.setText("");
         });
+
+        Renta rentaEjemplo = null;
+        Cliente clienteEjemplo = new Cliente(fieldRut.getText(),fieldNomCliente.getText(),fieldTelefonoCliente.getText(),fieldCorreoCliente.getText());
+
+        if (rentaEjemplo instanceof ConsolaRetro cr) {
+            cr = new ConsolaRetro(
+                    /*public ConsolaRetro(String ID,
+                    String nombreProducto,
+                    String plataforma,
+                    int diasArriendo,
+                    LocalDate fechaArriendo,
+                    String estadoArriendo,
+                    int precioPorDia,
+                    int cantidadControles, String tipoCableado, Cliente cliente) {
+                     */
+
+                    fieldID.getText(),
+                    comboPlataforma.getValue(),
+                    comboPlataforma.getValue(),
+                    Integer.parseInt(fieldDiasArriendo.getText()),
+                    dateFechaArriendo.getValue(),
+                    "Reservado",
+                    Integer.parseInt(fieldPrecioDia.getText()),
+                    Integer.parseInt(fieldNumControles.getText()),
+                    comboTipoCableado.getValue(),
+                    clienteEjemplo
+            );
+        } else if (rentaEjemplo instanceof Videojuego vj) {
+            String formato = "";
+            if (radioCartucho.isSelected()){
+                formato = "Cartucho";
+            } else if (radioDisco.isSelected()) {
+                formato = "Disco";
+            }
+
+            vj = new Videojuego(
+                    /*public Videojuego(String ID, String nombreProducto, String plataforma, int diasArriendo, LocalDate fechaArriendo, String estadoArriendo, int precioPorDia,
+                    String formato, String genero, boolean incluyeManual, Cliente cliente) {*/
+                    fieldID.getText(),
+                    fieldNomProducto.getText(),
+                    comboPlataforma.getValue(),
+                    Integer.parseInt(fieldDiasArriendo.getText()),
+                    dateFechaArriendo.getValue(),
+                    "Reservado",
+                    Integer.parseInt(fieldPrecioDia.getText()),
+                    formato,
+                    comboGenero.getValue(),
+                    checkManual.isSelected(),
+                    clienteEjemplo
+            );
+        }
     }
 
     private void cargarTabla(){
@@ -171,7 +224,6 @@ public class RentaController {
             Renta r = null;
 
             String id = fieldID.getText();
-            String nom = fieldNomProducto.getText();
             String plataforma = comboPlataforma.getValue();
             int diasArriendo = Integer.parseInt(fieldDiasArriendo.getText());
             LocalDate fecha = dateFechaArriendo.getValue();
@@ -194,6 +246,7 @@ public class RentaController {
                 throw new RuntimeException(e.getMessage());
             }*/
             if (radioVideojuego.isSelected()) {
+                String nom = fieldNomProducto.getText();
                 String formato = "";
                 if (radioCartucho.isSelected()) {
                     formato = "Cartucho";
@@ -208,7 +261,7 @@ public class RentaController {
                 int numControles = Integer.parseInt(fieldNumControles.getText());
                 String cableado = comboTipoCableado.getValue();
 
-                r = new ConsolaRetro(id, nom, plataforma, diasArriendo, fecha, estadoArriendo, precio, numControles, cableado, cli);
+                r = new ConsolaRetro(id,"Consola " +plataforma, plataforma, diasArriendo, fecha, estadoArriendo, precio, numControles, cableado, cli);
             }
 
 

@@ -28,25 +28,23 @@ public class Cliente {
             throw new IllegalArgumentException("El rut debe tener sí o sí 9 dígitos");
         }
 
-        /*
 
-
-        boolean noTieneSoloNumeros = true;
+        boolean TieneSoloNumeros = true;
         //A continuación viene un código que fue sacado de https://medium.com/@AlexanderObregon/checking-if-text-contains-only-numbers-in-java-0cbca63ba3bc
-        for (int i = 0; i < rut.length()-1-1; i++){
-            if (Character.isDigit(rut.charAt(i))) { //Se comprueba que el caracter dentro del rut sea un dígito, con los 8 primeros caracteres
-                noTieneSoloNumeros = false;
+        for (int i = 0; i < rut.length()-1; i++){
+            System.out.println(i +" "+ rut.charAt(i));
+            if (Character.isLetter(rut.charAt(i))) { //Se comprueba que el caracter dentro del rut sea un dígito, con los 8 primeros caracteres
+                TieneSoloNumeros = false;
             }
         }
-        if (noTieneSoloNumeros){
+        if (!TieneSoloNumeros){
             throw new IllegalArgumentException("Los 8 primeros dígitos no puede ser letras");
         }
         char ultimoNumero = rut.charAt(8);
-        if (!Character.isDigit(ultimoNumero)
-        || !(ultimoNumero == 'k' || ultimoNumero == 'K')){
+        if (!(Character.isDigit(ultimoNumero) || ultimoNumero == 'k' || ultimoNumero == 'K')){
             throw new IllegalArgumentException("El último dígito debe ser un dígito o una k");
         }
-        */
+
         this.rut = rut;
     }
 
