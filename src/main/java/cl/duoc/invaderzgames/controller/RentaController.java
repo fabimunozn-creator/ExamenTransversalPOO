@@ -110,6 +110,9 @@ public class RentaController {
         colEstado.setCellValueFactory(new PropertyValueFactory<>("estadoArriendo"));
         colButton.setCellValueFactory(new PropertyValueFactory<>("boton"));
 
+        colDetalles.setCellValueFactory(new PropertyValueFactory<>(""));
+        colCliente.setCellValueFactory(new PropertyValueFactory<>("nombreCliente"));
+
         ObservableList<Renta> datos = FXCollections.observableArrayList(rentas);
         tableRentas.setItems(datos);
     }
@@ -137,9 +140,9 @@ public class RentaController {
         comboGenero.getItems().addAll("Plataformas", "Acción", "RPG", "Lucha", "Deportes");
         comboTipoCableado.getItems().addAll("AV Compuesto", "HDMI Adaptado", "RF");
 
-        fieldRut.setOnMouseEntered(event -> { //Esto anteriormente también se descubrió con los Snippets
+        fieldRut.setOnMouseEntered(event -> {
             labelMensaje.setText("El RUT debe ser escrito sin guiones ni puntos");
-        }); //Esto se descubrió con los Snippets de recomendación y se probó
+        });
         fieldRut.setOnMouseExited(event -> {
             labelMensaje.setText("");
         });
@@ -284,7 +287,7 @@ public class RentaController {
             }
 
 
-            //Esto se cambiará después
+            //Santiago, el "seManda" es el que se debe cambiar por el "boolean resp..., todos los "add" serán puestos como el método sacado del repository
             boolean seManda = rentas.add(r);
             limpiar();
             cargarTabla();

@@ -140,4 +140,8 @@ public abstract class Renta implements Verificable{
     public double getTotal(){
         return calcularCosto();
     }
+
+    public String getNombreCliente(){
+        return cliente.getNombreCompleto();
+    }
 }
