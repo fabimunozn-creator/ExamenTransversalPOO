@@ -292,22 +292,19 @@
                         <Font name="Agency FB" size="28.0" />
                      </font>
                   </Label>
-                  <TableView fx:id="tableRentas" layoutX="21.0" layoutY="91.0" prefHeight="480.0" prefWidth="811.0" style="-fx-background-color: #22451a; -fx-background-radius: 15;">
+                  <TableView fx:id="tableRentas" fixedCellSize="64.0" layoutX="21.0" layoutY="91.0" prefHeight="480.0" prefWidth="811.0" style="-fx-background-color: #22451a; -fx-background-radius: 15;">
                     <columns>
-                      <TableColumn fx:id="colID" prefWidth="75.0" resizable="false" style="-fx-border-color: #112b04; -fx-size: 42; -fx-font-size: 15; -fx-font-family: Arial; -fx-font-style: Narrow; -fx-background-radius: 4; -fx-wrap-text: true;" text="ID" />
-                      <TableColumn fx:id="colTipo" prefWidth="75.0" resizable="false" style="-fx-border-color: #112b04; -fx-size: 42; -fx-font-size: 15; -fx-font-family: Arial; -fx-font-style: Narrow; -fx-background-radius: 4; -fx-wrap-text: true;" text="Tipo" />
-                        <TableColumn fx:id="colProducto" prefWidth="75.0" resizable="false" style="-fx-border-color: #112b04; -fx-size: 42; -fx-font-size: 15; -fx-font-family: Arial; -fx-font-style: Narrow; -fx-background-radius: 4; -fx-wrap-text: true;" text="Producto" />
-                        <TableColumn fx:id="colPlataforma" prefWidth="99.0" resizable="false" style="-fx-border-color: #112b04; -fx-size: 42; -fx-font-size: 15; -fx-font-family: Arial; -fx-font-style: Narrow; -fx-background-radius: 4; -fx-wrap-text: true;" text="Plataforma" />
-                        <TableColumn fx:id="colDetalles" prefWidth="70.0" resizable="false" style="-fx-border-color: #112b04; -fx-size: 42; -fx-font-size: 15; -fx-font-family: Arial; -fx-font-style: Narrow; -fx-background-radius: 4; -fx-wrap-text: true;" text="Detalles" />
-                        <TableColumn fx:id="colCliente" prefWidth="74.0" resizable="false" style="-fx-border-color: #112b04; -fx-size: 42; -fx-font-size: 15; -fx-font-family: Arial; -fx-font-style: Narrow; -fx-background-radius: 4; -fx-wrap-text: true;" text="Cliente" />
-                        <TableColumn fx:id="colDias" prefWidth="42.0" resizable="false" style="-fx-border-color: #112b04; -fx-size: 42; -fx-font-size: 15; -fx-font-family: Arial; -fx-font-style: Narrow; -fx-background-radius: 4; -fx-wrap-text: true;" text="Días" />
-                        <TableColumn fx:id="colTotal" prefWidth="93.0" resizable="false" style="-fx-border-color: #112b04; -fx-size: 42; -fx-font-size: 15; -fx-font-family: Arial; -fx-font-style: Narrow; -fx-background-radius: 4; -fx-wrap-text: true;" text="Total" />
-                        <TableColumn fx:id="colEstado" prefWidth="99.0" resizable="false" style="-fx-border-color: #112b04; -fx-size: 42; -fx-font-size: 15; -fx-font-family: Arial; -fx-font-style: Narrow; -fx-background-radius: 4; -fx-wrap-text: true;" text="Estado" />
-                        <TableColumn fx:id="colButton" prefWidth="108.0" resizable="false" style="-fx-border-color: #112b04; -fx-size: 42; -fx-font-size: 15; -fx-font-family: Arial; -fx-font-style: Narrow; -fx-background-radius: 4; -fx-wrap-text: true;" />
+                      <TableColumn fx:id="colID" editable="false" prefWidth="75.0" resizable="false" style="-fx-border-color: #112b04; -fx-size: 64; -fx-font-size: 20; -fx-font-family: Arial; -fx-font-style: Narrow; -fx-background-radius: 4; -fx-wrap-text: true;" text="ID" />
+                      <TableColumn fx:id="colTipo" editable="false" prefWidth="99.0" resizable="false" style="-fx-border-color: #112b04; -fx-size: 64; -fx-font-size: 20; -fx-font-family: Arial; -fx-font-style: Narrow; -fx-background-radius: 4; -fx-wrap-text: true;" text="Tipo" />
+                        <TableColumn fx:id="colProducto" editable="false" prefWidth="111.0" resizable="false" style="-fx-border-color: #112b04; -fx-size: 64; -fx-font-size: 20; -fx-font-family: Arial; -fx-font-style: Narrow; -fx-background-radius: 4; -fx-wrap-text: true;" text="Producto" />
+                        <TableColumn fx:id="colPlataforma" editable="false" prefWidth="109.0" resizable="false" style="-fx-border-color: #112b04; -fx-size: 64; -fx-font-size: 20; -fx-font-family: Arial; -fx-font-style: Narrow; -fx-background-radius: 4; -fx-wrap-text: true;" text="Plataforma" />
+                        <TableColumn fx:id="colDetalles" minWidth="0.0" prefWidth="0.0" resizable="false" style="-fx-border-color: #112b04; -fx-size: 42; -fx-font-size: 15; -fx-font-family: Arial; -fx-font-style: Narrow; -fx-background-radius: 4; -fx-wrap-text: true;" text="Detalles" />
+                        <TableColumn fx:id="colCliente" editable="false" prefWidth="113.0" resizable="false" style="-fx-border-color: #112b04; -fx-size: 64; -fx-font-size: 20; -fx-font-family: Arial; -fx-font-style: Narrow; -fx-background-radius: 4; -fx-wrap-text: true;" text="Cliente" />
+                        <TableColumn fx:id="colDias" editable="false" prefWidth="45.0" resizable="false" style="-fx-border-color: #112b04; -fx-size: 60; -fx-font-size: 16; -fx-font-family: Arial; -fx-font-style: Narrow; -fx-background-radius: 4; -fx-wrap-text: true;" text="Días" />
+                        <TableColumn fx:id="colTotal" editable="false" prefWidth="127.0" resizable="false" style="-fx-border-color: #112b04; -fx-size: 64; -fx-font-size: 20; -fx-font-family: Arial; -fx-font-style: Narrow; -fx-background-radius: 4; -fx-wrap-text: true;" text="Total" />
+                        <TableColumn fx:id="colEstado" editable="false" prefWidth="131.0" resizable="false" style="-fx-border-color: #112b04; -fx-size: 64; -fx-font-size: 20; -fx-font-family: Arial; -fx-font-style: Narrow; -fx-background-radius: 4; -fx-wrap-text: true;" text="Estado" />
+                        <TableColumn fx:id="colButton" minWidth="0.0" prefWidth="0.0" resizable="false" style="-fx-border-color: #112b04; -fx-size: 42; -fx-font-size: 15; -fx-font-family: Arial; -fx-font-style: Narrow; -fx-background-radius: 4; -fx-wrap-text: true;" />
                     </columns>
-                     <columnResizePolicy>
-                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
-                     </columnResizePolicy>
                   </TableView>
                   <Label fx:id="labelMensaje" layoutX="-82.0" layoutY="616.0" prefHeight="55.0" prefWidth="1017.0" style="-fx-background-color: #22451a; -fx-background-radius: 20; -fx-scale-x: 0.8; -fx-scale-y: 1.2;" textFill="#b2f569">
                      <font>
