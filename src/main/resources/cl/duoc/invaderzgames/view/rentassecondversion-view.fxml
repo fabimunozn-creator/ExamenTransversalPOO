@@ -19,34 +19,34 @@
 
 <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1350.0" style="-fx-background-color: #22451a;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.invaderzgames.controller.RentaController">
    <top>
-      <Pane prefHeight="70.0" prefWidth="200.0" style="-fx-background-color: #112b04;" BorderPane.alignment="CENTER">
+      <Pane prefHeight="93.0" prefWidth="1350.0" style="-fx-background-color: #112b04;" BorderPane.alignment="CENTER">
          <children>
-            <Label alignment="CENTER" contentDisplay="CENTER" layoutX="14.0" layoutY="5.0" text="INVADERZ GAMES - RENTA DE VIDEOJUEGOS Y CONSOLAS RETRO" textAlignment="CENTER" textFill="#84be53">
+            <Label alignment="CENTER" contentDisplay="CENTER" layoutX="14.0" layoutY="15.0" text="INVADERZ GAMES - RENTA DE VIDEOJUEGOS Y CONSOLAS RETRO" textAlignment="CENTER" textFill="#84be53">
                <font>
                   <Font name="Impact" size="40.0" />
                </font>
             </Label>
-            <Label fx:id="labelJuegosActivos" layoutX="1049.0" layoutY="34.0" prefHeight="25.0" prefWidth="105.0" style="-fx-background-color: #7c9b19; -fx-background-radius: 9;" textFill="#112b04">
+            <Label fx:id="labelJuegosActivos" layoutX="1049.0" layoutY="54.0" prefHeight="25.0" prefWidth="105.0" style="-fx-background-color: #7c9b19; -fx-background-radius: 9;" textFill="#112b04">
                <font>
                   <Font name="System Bold" size="16.0" />
                </font>
             </Label>
-            <Label fx:id="labelConsolasActivas" layoutX="1203.0" layoutY="34.0" prefHeight="25.0" prefWidth="120.0" style="-fx-background-color: #7c9b19; -fx-background-radius: 9;" textFill="#112b04">
+            <Label fx:id="labelConsolasActivas" layoutX="1203.0" layoutY="54.0" prefHeight="25.0" prefWidth="120.0" style="-fx-background-color: #7c9b19; -fx-background-radius: 9;" textFill="#112b04">
                <font>
                   <Font name="System Bold" size="16.0" />
                </font>
             </Label>
-            <Label layoutX="1049.0" layoutY="5.0" text="Juegos Activos" textFill="#b2f569">
+            <Label layoutX="1049.0" layoutY="25.0" text="Juegos Activos" textFill="#b2f569">
                <font>
                   <Font name="Arial Narrow" size="19.0" />
                </font>
             </Label>
-            <Label layoutX="1203.0" layoutY="5.0" text="Consolas Activas" textFill="#b2f569">
+            <Label layoutX="1203.0" layoutY="25.0" text="Consolas Activas" textFill="#b2f569">
                <font>
                   <Font name="Arial Narrow" size="19.0" />
                </font>
             </Label>
-            <Label alignment="CENTER" contentDisplay="CENTER" layoutX="782.0" layoutY="46.0" text="Terminal de Recepción" textAlignment="CENTER" textFill="#84be53">
+            <Label alignment="CENTER" contentDisplay="CENTER" layoutX="782.0" layoutY="56.0" text="Terminal de Recepción" textAlignment="CENTER" textFill="#84be53">
                <font>
                   <Font name="Impact" size="20.0" />
                </font>

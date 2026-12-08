@@ -127,10 +127,10 @@ public class RentaController {
 
     public void initialize() {
         Cliente cliente = new Cliente("985896895","Daniel López","988452478","danilopez@gmail.com");
-        ConsolaRetro cr = new ConsolaRetro("CON-0001","Consola SNES","SNES",1,LocalDate.of(2001,2,27), "Reservado", 11111, 2, "RF", cliente);
-        ConsolaRetro cr2 = new ConsolaRetro("CON-0002","Consola SNES","SNES",1,LocalDate.of(2001,2,27), "Reservado", 11111, 2, "RF", cliente);
-        ConsolaRetro cr3 = new ConsolaRetro("CON-0003","Consola SNES","SNES",1,LocalDate.of(2001,2,27), "Reservado", 11111, 2, "RF", cliente);
-        ConsolaRetro cr4 = new ConsolaRetro("CON-0001","Consola SNES","SNES",1,LocalDate.of(2001,2,27), "Reservado", 11111, 2, "RF", cliente);
+        ConsolaRetro cr = new ConsolaRetro("CON-0001","Consola SNES","SNES",1,LocalDate.of(2026,2,27), "Reservado", 11111, 2, "RF", cliente);
+        ConsolaRetro cr2 = new ConsolaRetro("CON-0002","Consola SEGA","Mega Drive",1,LocalDate.of(2026,2,25), "Reservado", 10111, 2, "RF", cliente);
+        ConsolaRetro cr3 = new ConsolaRetro("CON-0003","Consola Nintendo","Nintendo NES",1,LocalDate.of(2026,2,27), "Reservado", 9111, 2, "RF", cliente);
+        ConsolaRetro cr4 = new ConsolaRetro("CON-0001","Consola SEGA","Mega Drive",1,LocalDate.of(2001,2,27), "Reservado", 31111, 2, "RF", cliente);
         rentas.add(cr);
         rentas.add(cr2);
         rentas.add(cr3);
@@ -318,7 +318,38 @@ public class RentaController {
     public void buscarRenta() {
         try {
             String id = fieldBuscar.getText();
+            if (id.isBlank()){
+                labelMensaje.setText("Debe escribir un ID para buscar una renta");
+                return;
+            }
 
+            for (Renta r : rentas){
+                if(r.getId().equalsIgnoreCase(id)){
+                    fieldNomProducto.setText(r.getNombreProducto());
+                    fieldPrecioDia.setText(r.getPrecioPorDia()+"");
+                    fieldDiasArriendo.setText(r.getDiasArriendo()+"");
+                    comboPlataforma.setValue(r.getPlataforma());
+                    dateFechaArriendo.setValue(r.getFechaArriendo());
+
+                    if(r instanceof Videojuego vj) {
+                        radioVideojuego.setSelected(true);
+                        if (vj.getFormato().equalsIgnoreCase("Disco")){
+                            radioDisco.setSelected(true);
+                        } else if (vj.getFormato().equalsIgnoreCase("Cartucho")) {
+                            radioCartucho.setSelected(true);
+                        }
+                        comboGenero.setValue(vj.getGenero());
+                        checkManual.setSelected(vj.isIncluyeManual());
+                        anchorVideojuego.setDisable(false);
+                    } else if (r instanceof ConsolaRetro cr) {
+                        radioConsola.setSelected(false);
+                        fieldNumControles.setText(cr.getCantidadControles()+"");
+                        comboTipoCableado.setValue(cr.getTipoCableado());
+                        anchorConsola.setDisable(false);
+                    }
+
+                }
+            }
 
         } catch (Exception e) {
             labelMensaje.setText(e.getMessage());
@@ -347,5 +378,6 @@ public class RentaController {
     }
 
     public void editarRenta(ActionEvent actionEvent) {
+
     }
 }
