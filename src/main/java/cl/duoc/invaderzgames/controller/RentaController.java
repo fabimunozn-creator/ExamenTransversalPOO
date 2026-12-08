@@ -18,6 +18,14 @@ import java.util.ArrayList;
 public class RentaController {
 
     @FXML
+    private TextField fieldBuscar;
+    @FXML
+    private Button buttonBuscar;
+    @FXML
+    private Button buttonEliminar;
+    @FXML
+    private Button buttonEditar;
+    @FXML
     private Label labelMensaje;
     @FXML
     private AnchorPane anchorConsola;
@@ -120,8 +128,8 @@ public class RentaController {
     public void initialize() {
         Cliente cliente = new Cliente("985896895","Daniel López","988452478","danilopez@gmail.com");
         ConsolaRetro cr = new ConsolaRetro("CON-0001","Consola SNES","SNES",1,LocalDate.of(2001,2,27), "Reservado", 11111, 2, "RF", cliente);
-        ConsolaRetro cr2 = new ConsolaRetro("CON-0001","Consola SNES","SNES",1,LocalDate.of(2001,2,27), "Reservado", 11111, 2, "RF", cliente);
-        ConsolaRetro cr3 = new ConsolaRetro("CON-0001","Consola SNES","SNES",1,LocalDate.of(2001,2,27), "Reservado", 11111, 2, "RF", cliente);
+        ConsolaRetro cr2 = new ConsolaRetro("CON-0002","Consola SNES","SNES",1,LocalDate.of(2001,2,27), "Reservado", 11111, 2, "RF", cliente);
+        ConsolaRetro cr3 = new ConsolaRetro("CON-0003","Consola SNES","SNES",1,LocalDate.of(2001,2,27), "Reservado", 11111, 2, "RF", cliente);
         ConsolaRetro cr4 = new ConsolaRetro("CON-0001","Consola SNES","SNES",1,LocalDate.of(2001,2,27), "Reservado", 11111, 2, "RF", cliente);
         rentas.add(cr);
         rentas.add(cr2);
@@ -307,12 +315,30 @@ public class RentaController {
         }
     }
 
-    public void buscarRenta(ActionEvent actionEvent) {
+    public void buscarRenta() {
+        try {
+            String id = fieldBuscar.getText();
+
+
+        } catch (Exception e) {
+            labelMensaje.setText(e.getMessage());
+        }
     }
 
-    public void eliminarRenta(ActionEvent actionEvent) {
+    public void eliminarRenta() {
         try{
             Renta r = tableRentas.getSelectionModel().getSelectedItem();
+            if (r == null){
+                labelMensaje.setText("Selecciona un elemento de la lista");
+                return;
+            }
+
+            boolean seBorro = rentas.remove(r);
+            if (seBorro){
+                cargarTabla();
+                limpiar();
+                mostrarMensaje("Renta eliminada de la lista");
+            }
 
         } catch (Exception e) {
             labelMensaje.setText(e.getMessage());
