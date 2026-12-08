@@ -120,14 +120,20 @@ public class RentaController {
     public void initialize() {
         Cliente cliente = new Cliente("985896895","Daniel López","988452478","danilopez@gmail.com");
         ConsolaRetro cr = new ConsolaRetro("CON-0001","Consola SNES","SNES",1,LocalDate.of(2001,2,27), "Reservado", 11111, 2, "RF", cliente);
+        ConsolaRetro cr2 = new ConsolaRetro("CON-0001","Consola SNES","SNES",1,LocalDate.of(2001,2,27), "Reservado", 11111, 2, "RF", cliente);
+        ConsolaRetro cr3 = new ConsolaRetro("CON-0001","Consola SNES","SNES",1,LocalDate.of(2001,2,27), "Reservado", 11111, 2, "RF", cliente);
+        ConsolaRetro cr4 = new ConsolaRetro("CON-0001","Consola SNES","SNES",1,LocalDate.of(2001,2,27), "Reservado", 11111, 2, "RF", cliente);
         rentas.add(cr);
+        rentas.add(cr2);
+        rentas.add(cr3);
+        rentas.add(cr4);
 
         cargarTabla();
 
         radioConsola.setOnAction(event -> {
             anchorConsola.setDisable(false);
             anchorVideojuego.setDisable(true);
-            fieldID.setText("CON-"+"0000");
+            fieldID.setText("CON-"+"0000");//Esto se va a cambiar pronto, se eliminarán los 0000
             fieldNomProducto.setDisable(true);
         });
         radioVideojuego.setOnAction(event -> {
@@ -299,5 +305,21 @@ public class RentaController {
         } catch (Exception e) {
             labelMensaje.setText(e.getMessage());
         }
+    }
+
+    public void buscarRenta(ActionEvent actionEvent) {
+    }
+
+    public void eliminarRenta(ActionEvent actionEvent) {
+        try{
+            Renta r = tableRentas.getSelectionModel().getSelectedItem();
+
+        } catch (Exception e) {
+            labelMensaje.setText(e.getMessage());
+        }
+
+    }
+
+    public void editarRenta(ActionEvent actionEvent) {
     }
 }
