@@ -16,7 +16,7 @@ public class Cliente {
         setNombreCompleto(nombreCompleto);
         setTelefono(telefono);
         setCorreo(correo);
-        numRentas++;
+        //numRentas++;
     }
 
     public String getRut() {

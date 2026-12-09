@@ -10,11 +10,11 @@ public class Videojuego extends Renta {
     public Videojuego() {
     }
 
-    public Videojuego(String ID, String nombreProducto, String plataforma, int diasArriendo, LocalDate fechaArriendo, String estadoArriendo, int precioPorDia, String formato, String genero, boolean incluyeManual, Cliente cliente) {
-        super(ID, nombreProducto, plataforma, diasArriendo, fechaArriendo, estadoArriendo, precioPorDia, cliente);
+    public Videojuego(String id, String nombreProducto, String plataforma, int diasArriendo, LocalDate fechaArriendo, String estadoArriendo, int precioPorDia, Cliente cliente, String formato, String genero, boolean incluyeManual) {
+        super(id, nombreProducto, plataforma, diasArriendo, fechaArriendo, estadoArriendo, precioPorDia, cliente);
         setFormato(formato);
         setGenero(genero);
-        setIncluyeManual(incluyeManual);
+        this.incluyeManual = incluyeManual;
     }
 
     public String getFormato() {
@@ -63,9 +63,9 @@ public class Videojuego extends Renta {
         || incluyeManual) {
             recargoFijo = 2000;
         }
-        double descuento = 1;
+        //double descuento = 1;
 
-        double precioFinal = (double) (super.precioPorDia * super.diasArriendo);
+        double precioFinal = (double) super.precioPorDia * super.diasArriendo;
 
         int repeticion = 0;
         while (repeticion < super.diasArriendo){

@@ -91,8 +91,8 @@ public class RentaController {
     private TableColumn<Renta, String> colProducto;
     @FXML
     private TableColumn<Renta, String> colPlataforma;
-    @FXML
-    private TableColumn<Renta, String> colDetalles;
+    //@FXML
+    //private TableColumn<Renta, String> colDetalles;
     @FXML
     private TableColumn<Renta, String> colCliente;
     @FXML
@@ -101,8 +101,8 @@ public class RentaController {
     private TableColumn<Renta, Double> colTotal;
     @FXML
     private TableColumn<Renta, String> colEstado;
-    @FXML
-    private TableColumn<Renta, String> colButton; //Esto es para hacer botones dentro de los table view si es que se puede
+    //@FXML
+    //private TableColumn<Renta, String> colButton; //Esto es para hacer botones dentro de los table view si es que se puede
 
     ArrayList<Renta> rentas = new ArrayList<>();
 
@@ -111,14 +111,13 @@ public class RentaController {
         colTipo.setCellValueFactory(new PropertyValueFactory<>("tipo"));
         colProducto.setCellValueFactory(new PropertyValueFactory<>("nombreProducto"));
         colPlataforma.setCellValueFactory(new PropertyValueFactory<>("plataforma"));
-        colDetalles.setCellValueFactory(new PropertyValueFactory<>("detalles"));
+        //colDetalles.setCellValueFactory(new PropertyValueFactory<>(""));
         colCliente.setCellValueFactory(new PropertyValueFactory<>("nombreCompleto"));
         colDias.setCellValueFactory(new PropertyValueFactory<>("diasArriendo"));
         colTotal.setCellValueFactory(new PropertyValueFactory<>("total"));
         colEstado.setCellValueFactory(new PropertyValueFactory<>("estadoArriendo"));
-        colButton.setCellValueFactory(new PropertyValueFactory<>("boton"));
+        //colButton.setCellValueFactory(new PropertyValueFactory<>(""));
 
-        colDetalles.setCellValueFactory(new PropertyValueFactory<>(""));
         colCliente.setCellValueFactory(new PropertyValueFactory<>("nombreCliente"));
 
         ObservableList<Renta> datos = FXCollections.observableArrayList(rentas);
@@ -127,14 +126,16 @@ public class RentaController {
 
     public void initialize() {
         Cliente cliente = new Cliente("985896895","Daniel López","988452478","danilopez@gmail.com");
-        ConsolaRetro cr = new ConsolaRetro("CON-0001","Consola SNES","SNES",1,LocalDate.of(2026,2,27), "Reservado", 11111, 2, "RF", cliente);
-        ConsolaRetro cr2 = new ConsolaRetro("CON-0002","Consola SEGA","Mega Drive",1,LocalDate.of(2026,2,25), "Reservado", 10111, 2, "RF", cliente);
-        ConsolaRetro cr3 = new ConsolaRetro("CON-0003","Consola Nintendo","Nintendo NES",1,LocalDate.of(2026,2,27), "Reservado", 9111, 2, "RF", cliente);
-        ConsolaRetro cr4 = new ConsolaRetro("CON-0001","Consola SEGA","Mega Drive",1,LocalDate.of(2001,2,27), "Reservado", 31111, 2, "RF", cliente);
+        ConsolaRetro cr = new ConsolaRetro("CON-0001","Consola SNES","SNES",1,LocalDate.of(2026,2,27), "Reservado", 11111, cliente, 2, "RF");
+        //ConsolaRetro cr2 = new ConsolaRetro("CON-0002","Consola SEGA","Mega Drive",1,LocalDate.of(2026,2,25), "Reservado", 10111, 2, "RF", cliente);
+        //ConsolaRetro cr3 = new ConsolaRetro("CON-0003","Consola Nintendo","Nintendo NES",1,LocalDate.of(2026,2,27), "Reservado", 9111, 2, "RF", cliente);
+        ConsolaRetro cr4 = new ConsolaRetro("CON-0001","Consola SEGA","Mega Drive",1,LocalDate.of(2001,2,27), "Reservado", 31111, cliente, 2, "RF");
+        Videojuego vi = new Videojuego("JUE-0001","Sonic The Hedgehog","Mega Drive",3,LocalDate.of(2001,2,27), "Reservado", 31111, cliente, "Disco", "Plataforma", true);
         rentas.add(cr);
-        rentas.add(cr2);
-        rentas.add(cr3);
+        //rentas.add(cr2);
+        //rentas.add(cr3);
         rentas.add(cr4);
+        rentas.add(vi);
 
         cargarTabla();
 
@@ -259,6 +260,7 @@ public class RentaController {
     protected void registrarRenta() {
         try {
             Renta r = null;
+            Cliente cli = null;
 
             String id = fieldID.getText();
             String plataforma = comboPlataforma.getValue();
@@ -267,20 +269,19 @@ public class RentaController {
             String estadoArriendo = "Reservado";
             int precio = Integer.parseInt(fieldPrecioDia.getText());
 
-            //try {
+            try{
                 String rut = fieldRut.getText();
                 String nomCli = fieldNomCliente.getText();
                 String correo = fieldCorreoCliente.getText();
 
-                Cliente cli = null;
                 String telefono = fieldTelefonoCliente.getText();
                 System.out.println(telefono.length());
                 cli = new Cliente(rut,nomCli,telefono,correo);
-            /*}catch(NumberFormatException nfe){
+            }catch(NumberFormatException nfe){
                 labelMensaje.setText("Complete los campos del Cliente");
             } catch (Exception e) {
                 throw new RuntimeException(e.getMessage());
-            }*/
+            }
             if (radioVideojuego.isSelected()) {
                 String nom = fieldNomProducto.getText();
                 String formato = "";
@@ -292,21 +293,21 @@ public class RentaController {
                 String genero = comboGenero.getValue();
                 boolean manual = checkManual.isSelected();
 
-                r = new Videojuego(id, nom, plataforma, diasArriendo, fecha, estadoArriendo, precio, formato, genero, manual, cli);
+                r = new Videojuego(id, nom, plataforma, diasArriendo, fecha, estadoArriendo, precio, cli, formato, genero, manual);
             } else if (radioConsola.isSelected()) {
                 int numControles = Integer.parseInt(fieldNumControles.getText());
                 String cableado = comboTipoCableado.getValue();
 
-                r = new ConsolaRetro(id,"Consola " +plataforma, plataforma, diasArriendo, fecha, estadoArriendo, precio, numControles, cableado, cli);
+                r = new ConsolaRetro(id,"Consola " +plataforma, plataforma, diasArriendo, fecha, estadoArriendo, precio, cli, numControles, cableado);
             }
 
 
-            //Santiago, el "seManda" es el que se debe cambiar por el "boolean resp..., todos los "add" serán puestos como el método sacado del repository
+            //Santiago, el "seManda" es el que se debe cambiar por el "boolean resp..., todos los "add" serán puestos como el metodo sacado del repository
             boolean seManda = rentas.add(r);
-            limpiar();
-            cargarTabla();
             if (seManda){
-                mostrarMensaje("Renta Agregada a la lista");
+                limpiar();
+                cargarTabla();
+                labelMensaje.setText("RENTA AGREGADA");
             }
         } catch (NumberFormatException nfe){
             labelMensaje.setText("Complete todos los campos");
@@ -325,6 +326,7 @@ public class RentaController {
 
             for (Renta r : rentas){
                 if(r.getId().equalsIgnoreCase(id)){
+                    fieldID.setText(r.getId());
                     fieldNomProducto.setText(r.getNombreProducto());
                     fieldPrecioDia.setText(r.getPrecioPorDia()+"");
                     fieldDiasArriendo.setText(r.getDiasArriendo()+"");
@@ -350,6 +352,7 @@ public class RentaController {
 
                 }
             }
+            fieldID.setDisable(true);
 
         } catch (Exception e) {
             labelMensaje.setText(e.getMessage());
@@ -368,7 +371,7 @@ public class RentaController {
             if (seBorro){
                 cargarTabla();
                 limpiar();
-                mostrarMensaje("Renta eliminada de la lista");
+                labelMensaje.setText("RENTA ELIMINADA");
             }
 
         } catch (Exception e) {
@@ -377,7 +380,45 @@ public class RentaController {
 
     }
 
-    public void editarRenta(ActionEvent actionEvent) {
+    public void editarRenta() {
+        try{
+            String id = fieldID.getText();
 
+            if (id.isBlank()){
+                labelMensaje.setText("Debe haber un ID de renta para ser editado");
+                return;
+            }
+
+            for (Renta r : rentas){
+                System.out.println(r);
+                if(r.getId().equalsIgnoreCase(id)){
+
+                    r.setPlataforma(comboPlataforma.getValue());
+                    r.setFechaArriendo(dateFechaArriendo.getValue());
+                    r.setPrecioPorDia(Integer.parseInt(fieldPrecioDia.getText()));
+                    r.setDiasArriendo(Integer.parseInt(fieldDiasArriendo.getText()));
+                    if(r instanceof ConsolaRetro cr){
+                        cr.setCantidadControles(Integer.parseInt(fieldNumControles.getText()));
+                        cr.setTipoCableado(comboTipoCableado.getValue());
+                    } else if (r instanceof Videojuego vj) {
+                        if(radioDisco.isSelected()){
+                            vj.setFormato("Disco");
+                        } else if (radioCartucho.isSelected()) {
+                            vj.setFormato("Cartucho");
+                        }
+                        vj.setGenero(comboGenero.getValue());
+                        vj.setIncluyeManual(checkManual.isSelected());
+                    }
+                    break;
+                }
+            }
+            limpiar();
+            labelMensaje.setText("RENTA EDITADA");
+            //mostrarMensaje("Renta Editada");
+            cargarTabla();
+            fieldID.setDisable(false);
+        } catch (Exception e) {
+            labelMensaje.setText(e.getMessage());
+        }
     }
 }
