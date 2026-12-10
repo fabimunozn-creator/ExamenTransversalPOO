@@ -91,8 +91,8 @@ public class RentaController {
     private TableColumn<Renta, String> colProducto;
     @FXML
     private TableColumn<Renta, String> colPlataforma;
-    //@FXML
-    //private TableColumn<Renta, String> colDetalles;
+    @FXML
+    private TableColumn<Renta, String> colDetalles;
     @FXML
     private TableColumn<Renta, String> colCliente;
     @FXML
@@ -111,31 +111,33 @@ public class RentaController {
         colTipo.setCellValueFactory(new PropertyValueFactory<>("tipo"));
         colProducto.setCellValueFactory(new PropertyValueFactory<>("nombreProducto"));
         colPlataforma.setCellValueFactory(new PropertyValueFactory<>("plataforma"));
-        //colDetalles.setCellValueFactory(new PropertyValueFactory<>(""));
-        colCliente.setCellValueFactory(new PropertyValueFactory<>("nombreCompleto"));
+        colDetalles.setCellValueFactory(new PropertyValueFactory<>("detalles"));
+        colCliente.setCellValueFactory(new PropertyValueFactory<>("datos"));
         colDias.setCellValueFactory(new PropertyValueFactory<>("diasArriendo"));
         colTotal.setCellValueFactory(new PropertyValueFactory<>("total"));
         colEstado.setCellValueFactory(new PropertyValueFactory<>("estadoArriendo"));
         //colButton.setCellValueFactory(new PropertyValueFactory<>(""));
 
-        colCliente.setCellValueFactory(new PropertyValueFactory<>("nombreCliente"));
 
         ObservableList<Renta> datos = FXCollections.observableArrayList(rentas);
         tableRentas.setItems(datos);
+        tableRentas.refresh(); //Esto no lo vimos en clase
     }
 
     public void initialize() {
-        Cliente cliente = new Cliente("985896895","Daniel López","988452478","danilopez@gmail.com");
-        ConsolaRetro cr = new ConsolaRetro("CON-0001","Consola SNES","SNES",1,LocalDate.of(2026,2,27), "Reservado", 11111, cliente, 2, "RF");
-        //ConsolaRetro cr2 = new ConsolaRetro("CON-0002","Consola SEGA","Mega Drive",1,LocalDate.of(2026,2,25), "Reservado", 10111, 2, "RF", cliente);
-        //ConsolaRetro cr3 = new ConsolaRetro("CON-0003","Consola Nintendo","Nintendo NES",1,LocalDate.of(2026,2,27), "Reservado", 9111, 2, "RF", cliente);
-        ConsolaRetro cr4 = new ConsolaRetro("CON-0001","Consola SEGA","Mega Drive",1,LocalDate.of(2001,2,27), "Reservado", 31111, cliente, 2, "RF");
-        Videojuego vi = new Videojuego("JUE-0001","Sonic The Hedgehog","Mega Drive",3,LocalDate.of(2001,2,27), "Reservado", 31111, cliente, "Disco", "Plataforma", true);
+        Cliente cli = new Cliente("985896895","Daniel López Mendoza","988452478","danilopez@gmail.com");
+        ConsolaRetro cr = new ConsolaRetro("CON-0001","Consola SNES","SNES",1,LocalDate.of(2026,2,27), "Reservado", 11111, cli, 2, "RF");
+        ConsolaRetro cr2 = new ConsolaRetro("CON-0002","Consola SEGA","Mega Drive",1,LocalDate.of(2026,2,25), "Reservado", 10111, cli, 2, "RF");
+        ConsolaRetro cr3 = new ConsolaRetro("CON-0003","Consola Nintendo","Nintendo NES",1,LocalDate.of(2026,2,27), "Reservado", 9111, cli, 2, "RF");
+        ConsolaRetro cr4 = new ConsolaRetro("CON-0001","Consola SEGA","Mega Drive",1,LocalDate.of(2001,2,27), "Reservado", 31111, cli, 2, "RF");
+        Videojuego vi = new Videojuego("JUE-0001","Sonic The Hedgehog","Mega Drive",3,LocalDate.of(2001,2,27), "Reservado", 31111, cli, "Disco", "Plataforma", true);
+        Videojuego vi2 = new Videojuego("JUE-0003","Super Mario World","SNES",3,LocalDate.of(2016,2,27), "Reservado", 31111, cli, "Disco", "Plataforma", true);
         rentas.add(cr);
-        //rentas.add(cr2);
-        //rentas.add(cr3);
+        rentas.add(cr2);
+        rentas.add(cr3);
         rentas.add(cr4);
         rentas.add(vi);
+        rentas.add(vi2);
 
         cargarTabla();
 
@@ -171,6 +173,13 @@ public class RentaController {
 
         buttonRegistrar.setOnMouseExited(event -> {
             labelMensaje.setText("");
+        });
+
+        tableRentas.setOnMouseClicked(event -> {
+            Renta r = tableRentas.getSelectionModel().getSelectedItem();
+            fieldBuscar.setText(r.getId());
+            //labelMensaje.setText("Cambia datos en el panel izquierdo y después haz clic en el botón Editar");
+            System.out.println(r);
         });
 
         /*
@@ -319,6 +328,8 @@ public class RentaController {
 
     public void buscarRenta() {
         try {
+            labelMensaje.setText("Cambia datos en el panel izquierdo y después haz clic en el botón Editar");
+
             String id = fieldBuscar.getText();
             if (id.isBlank()){
                 labelMensaje.setText("Debe escribir un ID para buscar una renta");
@@ -410,6 +421,8 @@ public class RentaController {
                         vj.setGenero(comboGenero.getValue());
                         vj.setIncluyeManual(checkManual.isSelected());
                     }
+                    Cliente clie = r.getCliente();
+                    r.setCliente(clie);
                     break;
                 }
             }

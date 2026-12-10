@@ -80,6 +80,14 @@ public class Videojuego extends Renta {
     }
 
     @Override
+    public String getDetalles() {
+        String formato = "Formato: " + getFormato() + "\n";
+        String genero = "Género: " + getGenero() + "\n";
+        String manual = "Incluye Manual: " + (isIncluyeManual()?"Sí":"No") + "\n";
+        return formato + genero + manual;
+    }
+
+    @Override
     public boolean todoComponenteEnBuenEstado() {
         return false;
     }

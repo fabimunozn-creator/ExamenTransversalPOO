@@ -53,8 +53,15 @@ public class Cliente {
     }
 
     public void setNombreCompleto(String nombreCompleto) {
-        if (nombreCompleto.trim().isBlank()){
-            throw new IllegalArgumentException("El nombre no puede estar en blanco");
+        nombreCompleto = nombreCompleto.trim();
+        int numeroEspacios = 0;
+        for (int i = 0; i < nombreCompleto.length()-1; i++){
+            if (nombreCompleto.charAt(i) == ' '){
+                numeroEspacios++;
+            }
+        }
+        if (numeroEspacios < 2){
+            throw new IllegalArgumentException("Debes poner más de 3 palabras en este campo");
         }
         this.nombreCompleto = nombreCompleto;
     }
@@ -65,16 +72,19 @@ public class Cliente {
 
     public void setTelefono(String telefono) {
         telefono = telefono.trim();
+        //telefono = telefono.replace(" ","");
         if (telefono.length() != 9){
             throw new IllegalArgumentException("El telefono debe tener 9 dígitos");
         }
-        /*
+
         for (int i = 0; i < telefono.length()-1; i++){
             if (Character.isLetter(telefono.charAt(i) )){
                 throw new IllegalArgumentException("El teléfono no puede tener letras");
             }
+            if (telefono.charAt(i) == ' '){
+                throw new IllegalArgumentException("El teléfono no puede tener espacios vacíos");
+            }
         }
-         */
         this.telefono = telefono;
     }
 
@@ -89,7 +99,7 @@ public class Cliente {
 
         correo = correo.trim();
 
-        /*
+
         if (correo.length() > 320){
             throw new IllegalArgumentException("El correo no puede ser mayor a 20");
         }
@@ -119,7 +129,7 @@ public class Cliente {
             }
         }
 
-         */
+
         //Por definir, en desarrollo
 
         this.correo = correo;
@@ -143,4 +153,7 @@ public class Cliente {
                 ", numRentas=" + numRentas +
                 '}';
     }
+
+
+
 }

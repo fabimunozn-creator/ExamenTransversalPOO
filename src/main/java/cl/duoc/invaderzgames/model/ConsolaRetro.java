@@ -57,6 +57,13 @@ public class ConsolaRetro extends Renta {
         return precioFinal + costoAdic + precioPorCable;
     }
 
+    @Override
+    public String getDetalles() {
+        String controles = "Cantidad Controles: " + getCantidadControles() + "\n";
+        String tipo = "Tipo Cableado: " + getTipoCableado() + "\n";
+        return controles + tipo;
+    }
+
 
     @Override
     public boolean todoComponenteEnBuenEstado() {
