@@ -69,9 +69,11 @@ public class Videojuego extends Renta {
 
         int repeticion = 0;
         while (repeticion < super.diasArriendo){
+            System.out.println(precioFinal);
             if (super.diasArriendo % 7 == 0){
                 precioFinal *= 1 - 0.15;
             }
+            repeticion += 1;
         }
 
         return precioFinal + recargoFijo;

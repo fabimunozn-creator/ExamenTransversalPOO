@@ -229,6 +229,7 @@ public class RentaController {
         fieldTelefonoCliente.setText("");
         fieldRut.setText("");
         fieldNomProducto.setText("");
+        fieldNomProducto.setDisable(false);
         fieldCorreoCliente.setText("");
         fieldDiasArriendo.setText("");
         fieldNomCliente.setText("");
