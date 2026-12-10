@@ -31,10 +31,24 @@ public abstract class Renta implements Verificable{
     }
 
     public void setId(String id) {
-        if (id.isBlank()) {
-            throw new IllegalArgumentException("El ID no puede estar vacío");
+        if (id == null || id.length() != 8){
+            throw new IllegalArgumentException("El ID debe medir 8 elementos o dígitos");
+        }
+        String prefijo = id.substring(0, 4);
+        String digitos = id.substring(4);
+        if (!(prefijo.equals("JUE-") || prefijo.equals("CON-"))){
+            throw new IllegalArgumentException("El prefijo debe ser JUE- o CON-");
+        }
+        if (digitos.length() != 4){
+            throw new IllegalArgumentException("El ID debe eestar seguido de 4 dígitos");
+        }
+        for (int i = 4; i < id.length(); i++){
+            if (!Character.isDigit(id.charAt(i))){
+                throw new IllegalArgumentException("La parte númerica solo deben ser letras");
+            }
         }
         this.id = id;
+        System.out.println(this.id);
     }
 
     public String getNombreProducto() {

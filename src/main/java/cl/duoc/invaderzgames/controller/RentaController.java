@@ -18,6 +18,8 @@ import java.util.ArrayList;
 public class RentaController {
 
     @FXML
+    private AnchorPane anchorCliente;
+    @FXML
     private TextField fieldBuscar;
     @FXML
     private Button buttonBuscar;
@@ -105,6 +107,7 @@ public class RentaController {
     //private TableColumn<Renta, String> colButton; //Esto es para hacer botones dentro de los table view si es que se puede
 
     ArrayList<Renta> rentas = new ArrayList<>();
+    boolean editando = false;
 
     private void cargarTabla(){
         colID.setCellValueFactory(new PropertyValueFactory<>("id"));
@@ -144,13 +147,13 @@ public class RentaController {
         radioConsola.setOnAction(event -> {
             anchorConsola.setDisable(false);
             anchorVideojuego.setDisable(true);
-            fieldID.setText("CON-"+"0000");//Esto se va a cambiar pronto, se eliminarán los 0000
+            fieldID.setText("CON-");//Esto se va a cambiar pronto, se eliminarán los 0000
             fieldNomProducto.setDisable(true);
         });
         radioVideojuego.setOnAction(event -> {
             anchorConsola.setDisable(true);
             anchorVideojuego.setDisable(false);
-            fieldID.setText("JUE-"+"0000");
+            fieldID.setText("JUE-");
             fieldNomProducto.setDisable(false);
         });
         comboPlataforma.getItems().addAll("SNES", "Mega Drive", "Nintendo NES", "GameBoy Color", "Atari 5200");
@@ -328,43 +331,62 @@ public class RentaController {
 
     public void buscarRenta() {
         try {
-            labelMensaje.setText("Cambia datos en el panel izquierdo y después haz clic en el botón Editar");
-
-            String id = fieldBuscar.getText();
-            if (id.isBlank()){
-                labelMensaje.setText("Debe escribir un ID para buscar una renta");
-                return;
+            if (!fieldBuscar.getText().isBlank()) {
+                editando = !editando; //Una variable que cambia de estado
             }
 
-            for (Renta r : rentas){
-                if(r.getId().equalsIgnoreCase(id)){
-                    fieldID.setText(r.getId());
-                    fieldNomProducto.setText(r.getNombreProducto());
-                    fieldPrecioDia.setText(r.getPrecioPorDia()+"");
-                    fieldDiasArriendo.setText(r.getDiasArriendo()+"");
-                    comboPlataforma.setValue(r.getPlataforma());
-                    dateFechaArriendo.setValue(r.getFechaArriendo());
+            if(editando) {
+                labelMensaje.setText("Cambia datos en el panel izquierdo y después haz clic en el botón Editar");
+                anchorCliente.setDisable(true);
 
-                    if(r instanceof Videojuego vj) {
-                        radioVideojuego.setSelected(true);
-                        if (vj.getFormato().equalsIgnoreCase("Disco")){
-                            radioDisco.setSelected(true);
-                        } else if (vj.getFormato().equalsIgnoreCase("Cartucho")) {
-                            radioCartucho.setSelected(true);
-                        }
-                        comboGenero.setValue(vj.getGenero());
-                        checkManual.setSelected(vj.isIncluyeManual());
-                        anchorVideojuego.setDisable(false);
-                    } else if (r instanceof ConsolaRetro cr) {
-                        radioConsola.setSelected(false);
-                        fieldNumControles.setText(cr.getCantidadControles()+"");
-                        comboTipoCableado.setValue(cr.getTipoCableado());
-                        anchorConsola.setDisable(false);
-                    }
-
+                String id = fieldBuscar.getText();
+                if (id.isBlank()) {
+                    labelMensaje.setText("Debe escribir un ID para buscar una renta");
+                    return;
                 }
+
+                for (Renta r : rentas) {
+                    if (r.getId().equalsIgnoreCase(id)) {
+
+                        fieldID.setText(r.getId());
+                        fieldNomProducto.setText(r.getNombreProducto());
+                        fieldPrecioDia.setText(r.getPrecioPorDia() + "");
+                        fieldDiasArriendo.setText(r.getDiasArriendo() + "");
+                        comboPlataforma.setValue(r.getPlataforma());
+                        dateFechaArriendo.setValue(r.getFechaArriendo());
+
+                        radioVideojuego.setDisable(true);
+                        radioConsola.setDisable(true);
+
+                        if (r instanceof Videojuego vj) {
+                            if (vj.getFormato().equalsIgnoreCase("Disco")) {
+                                radioDisco.setSelected(true);
+                            } else if (vj.getFormato().equalsIgnoreCase("Cartucho")) {
+                                radioCartucho.setSelected(true);
+                            }
+                            comboGenero.setValue(vj.getGenero());
+                            checkManual.setSelected(vj.isIncluyeManual());
+                            anchorVideojuego.setDisable(false);
+                        } else if (r instanceof ConsolaRetro cr) {
+                            radioConsola.setSelected(false);
+                            fieldNumControles.setText(cr.getCantidadControles() + "");
+                            comboTipoCableado.setValue(cr.getTipoCableado());
+                            anchorConsola.setDisable(false);
+                        }
+
+                    }
+                }
+                fieldID.setDisable(true);
+            }else{
+                limpiar();
+                radioVideojuego.setDisable(false);
+                radioConsola.setDisable(false);
+                fieldNomProducto.setDisable(false);
+                fieldID.setDisable(false);
+                anchorCliente.setDisable(false);
+                anchorConsola.setDisable(true);
+                anchorVideojuego.setDisable(true);
             }
-            fieldID.setDisable(true);
 
         } catch (Exception e) {
             labelMensaje.setText(e.getMessage());
@@ -423,10 +445,13 @@ public class RentaController {
                     }
                     Cliente clie = r.getCliente();
                     r.setCliente(clie);
+                    radioConsola.setDisable(false);
+                    radioVideojuego.setDisable(false);
                     break;
                 }
             }
             limpiar();
+            anchorCliente.setDisable(false);
             labelMensaje.setText("RENTA EDITADA");
             //mostrarMensaje("Renta Editada");
             cargarTabla();
