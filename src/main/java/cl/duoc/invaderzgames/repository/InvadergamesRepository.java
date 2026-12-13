@@ -23,7 +23,7 @@ public class InvadergamesRepository {
             String sql = "INSERT INTO renta(id, nombre_producto, plataforma, dias_arriendo, fecha_arriendo, estado_arriendo, precio_por_dia, tipo, formato, genero, incluye_manual, cantidad_controles, tipo_cableado)\n" +
                          "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)\n";
             PreparedStatement ps = coneLocal.prepareStatement(sql);
-            ps.setString(1, r.getID());
+            ps.setString(1, r.getId());
             ps.setString(2, r.getNombreProducto());
             ps.setString(3, r.getPlataforma());
             ps.setInt(4, r.getDiasArriendo());
@@ -92,7 +92,7 @@ public class InvadergamesRepository {
                 ps.setString(12, cr.getTipoCableado());
             }
 
-            ps.setString(13, r.getID());
+            ps.setString(13, r.getId());
 
             int i = ps.executeUpdate();
             if (i == 1) {
@@ -152,11 +152,11 @@ public class InvadergamesRepository {
                     String formato = rs.getString("formato");
                     String genero = rs.getString("genero");
                     boolean incluyeManual = rs.getBoolean("incluye_manual");
-                    r = new Videojuego(id, nombreProducto, plataforma, diasArriendo, fechaArriendo, estadoArriendo, precioPorDia, formato, genero, incluyeManual);
+                    r = new Videojuego(id, nombreProducto, plataforma, diasArriendo, fechaArriendo, estadoArriendo, precioPorDia, , formato, genero, incluyeManual);
                 } else {
                     int cantidadControles = rs.getInt("cantidad_controles");
                     String tipoCableado = rs.getString("tipo_cableado");
-                    r = new ConsolaRetro(id, nombreProducto, plataforma, diasArriendo, fechaArriendo, estadoArriendo, precioPorDia, cantidadControles, tipoCableado);
+                    r = new ConsolaRetro(id, nombreProducto, plataforma, diasArriendo, fechaArriendo, estadoArriendo, precioPorDia, , cantidadControles, tipoCableado);
                 }
                 rentas.add(r);
             }

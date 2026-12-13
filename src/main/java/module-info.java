@@ -4,6 +4,7 @@ module cl.duoc.invaderzgames {
 
     requires org.controlsfx.controls;
     requires com.dlsc.formsfx;
+    requires java.sql;
 
     opens cl.duoc.invaderzgames to javafx.fxml;
     exports cl.duoc.invaderzgames;
@@ -13,4 +14,10 @@ module cl.duoc.invaderzgames {
 
     opens cl.duoc.invaderzgames.model to javafx.fxml;
     exports cl.duoc.invaderzgames.model;
+
+    opens cl.duoc.invaderzgames.utils to javafx.fxml;
+    exports cl.duoc.invaderzgames.utils;
+
+    opens cl.duoc.invaderzgames.repository to javafx.fxml;
+    exports cl.duoc.invaderzgames.repository;
 }
