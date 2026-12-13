@@ -315,7 +315,7 @@ public class RentaController {
             }
 
 
-            //Santiago, el "seManda" es el que se debe cambiar por el "boolean resp..., todos los "add" serán puestos como el metodo sacado del repository
+            //Sant****, el "seManda" es el que se debe cambiar por el "boolean resp..., todos los "add" serán puestos como el metodo sacado del repository
             boolean seManda = rentas.add(r);
             if (seManda){
                 limpiar();
