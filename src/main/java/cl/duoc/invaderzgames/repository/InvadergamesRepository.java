@@ -19,10 +19,11 @@ public class InvadergamesRepository {
     // CRUD:
     public boolean agregarRenta(Renta r) throws SQLException {
         boolean resp = false;
-        Cliente cli = null;
+        Cliente cli = r.getCliente();
         try {
             coneLocal = new Conexion().getCone();
 
+            /*
             String sql2 = "insert into cliente(rut, nombre_completo, telefono, correo)\n" +
                             "values(?,?,?,?)";
             PreparedStatement ps2 = coneLocal.prepareStatement(sql2);
@@ -35,6 +36,7 @@ public class InvadergamesRepository {
             if (i2 == 1) {
                 resp = true;
             }
+            */
 
             String sql = "INSERT INTO renta(id, nombre_producto, plataforma, dias_arriendo, fecha_arriendo, estado_arriendo, precio_por_dia, tipo, formato, genero, incluye_manual, cantidad_controles, tipo_cableado, rut_cliente)\n" +
                          "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)\n";
@@ -62,10 +64,15 @@ public class InvadergamesRepository {
                 ps.setInt(12, cr.getCantidadControles());
                 ps.setString(13, cr.getTipoCableado());
             }
+            /*
             String dml = "select * from cliente where rut = ?";
             ResultSet rs = ps2.executeQuery(dml);
 
+
+
             ps.setString(14, rs.getString(1));
+            */
+            ps.setString(14, cli.getRut());
 
             int i = ps.executeUpdate();
             if (i == 1) {
@@ -74,19 +81,18 @@ public class InvadergamesRepository {
         } catch (Exception ex) {
             System.err.println(ex.getMessage());
         } finally {
-            if (coneLocal != null) {
-                coneLocal.close();
-            }
+            coneLocal.close();
         }
         return resp;
     }
 
     public boolean modificarRenta(Renta r) throws SQLException {
         boolean resp = false;
+
         try {
             coneLocal = new Conexion().getCone();
             String sql = "UPDATE renta\n" +
-                         "SET nombre_producto=?, plataforma=?, dias_arriendo=?, fecha_arriendo=?, estado_arriendo=?, precio_por_dia=?, tipo=?, formato=?, genero=?, incluye_manual=?, cantidad_controles=?, tipo_cableado=?\n" +
+                         "SET nombre_producto=?, plataforma=?, dias_arriendo=?, fecha_arriendo=?, estado_arriendo=?, precio_por_dia=?, tipo=?, formato=?, genero=?, incluye_manual=?, cantidad_controles=?, tipo_cableado=?, rut_cliente=?\n" +
                          "WHERE id=?\n";
             PreparedStatement ps = coneLocal.prepareStatement(sql);
             ps.setString(1, r.getNombreProducto());
@@ -154,42 +160,89 @@ public class InvadergamesRepository {
         ArrayList<Renta> rentas = new ArrayList<>();
         try {
             coneLocal = new Conexion().getCone();
+            System.out.println("conelocal");
             String sql = "SELECT * FROM renta";
+            System.out.println("sql");
             PreparedStatement ps = coneLocal.prepareStatement(sql);
+            System.out.println("ps");
             ResultSet rs = ps.executeQuery();
+            System.out.println("query");
             while (rs.next()) {
-                Renta r;
-                String id = rs.getString("id");
-                String nombreProducto = rs.getString("nombre_producto");
-                String plataforma = rs.getString("plataforma");
-                int diasArriendo = rs.getInt("dias_arriendo");
-                LocalDate fechaArriendo = rs.getDate("fecha_arriendo").toLocalDate();
-                String estadoArriendo = rs.getString("estado_arriendo");
-                int precioPorDia = rs.getInt("precio_por_dia");
+                Renta r = null;
 
-                Cliente cli;
+                String id = rs.getString("id");
+                System.out.println(id);
+
+                String nombreProducto = rs.getString("nombre_producto");
+                System.out.println(nombreProducto);
+
+                String plataforma = rs.getString("plataforma");
+                System.out.println(plataforma);
+
+                int diasArriendo = rs.getInt("dias_arriendo");
+                System.out.println(diasArriendo);
+
+                LocalDate fechaArriendo = rs.getDate("fecha_arriendo").toLocalDate();
+                System.out.println(fechaArriendo);
+
+                String estadoArriendo = rs.getString("estado_arriendo");
+                System.out.println(estadoArriendo);
+
+                int precioPorDia = rs.getInt("precio_por_dia");
+                System.out.println(precioPorDia);
+
+
+                Cliente cliente = null;
                 String rut = rs.getString("rut_cliente");
-                cli = new Cliente(getRut(rut));
+                String sqlCli = "select * from cliente where rut = ?";
+                PreparedStatement psCli = coneLocal.prepareStatement(sqlCli);
+                psCli.setString(1, rut);
+                ResultSet rsCli = psCli.executeQuery();
+                if (rsCli.next()){
+                    cliente = new Cliente( //Esto es nuevo porque el profe no lo enseñó así
+                            rsCli.getString("rut"),
+                            rsCli.getString("nombre_completo"),
+                            rsCli.getString("telefono"),
+                            rsCli.getString("correo")
+                    );
+                }
 
                 String tipo = rs.getString("tipo");
-                if (tipo.equals("VIDEOJUEGO")) {
+                System.out.println(tipo);
+
+                if (tipo.equals("Videojuego")) {
                     String formato = rs.getString("formato");
+                    System.out.println(formato);
+
                     String genero = rs.getString("genero");
+                    System.out.println(genero);
+
                     boolean incluyeManual = rs.getBoolean("incluye_manual");
-                    r = new Videojuego(id, nombreProducto, plataforma, diasArriendo, fechaArriendo, estadoArriendo, precioPorDia, cli, formato, genero, incluyeManual);
-                } else {
+                    System.out.println(incluyeManual);
+
+                    r = new Videojuego(id, nombreProducto, plataforma, diasArriendo, fechaArriendo, estadoArriendo, precioPorDia, cliente, formato, genero, incluyeManual);
+                    System.out.println(r);
+
+                } else if(tipo.equals("ConsolaRetro")){
                     int cantidadControles = rs.getInt("cantidad_controles");
+                    System.out.println(cantidadControles);
+
                     String tipoCableado = rs.getString("tipo_cableado");
-                    r = new ConsolaRetro(id, nombreProducto, plataforma, diasArriendo, fechaArriendo, estadoArriendo, precioPorDia, cli, cantidadControles, tipoCableado);
+                    System.out.println(tipoCableado);
+
+                    r = new ConsolaRetro(id, nombreProducto, plataforma, diasArriendo, fechaArriendo, estadoArriendo, precioPorDia, cliente, cantidadControles, tipoCableado);
+                    System.out.println(r);
                 }
-                rentas.add(r);
+                boolean seLogro = rentas.add(r);
+                if (!seLogro){
+                    System.out.println("Algo pasó");
+                    throw new IllegalStateException("Algo pasó");
+                }
             }
         } catch (Exception ex) {
             System.err.println(ex.getMessage());
         } finally {
-            if (coneLocal != null) {
-                coneLocal.close();
-            }
+            coneLocal.close();
         }
         return rentas;
     }
@@ -210,16 +263,31 @@ public class InvadergamesRepository {
                 String estadoArriendo = rs.getString("estado_arriendo");
                 int precioPorDia = rs.getInt("precio_por_dia");
 
+                Cliente cli = null;
+                String rut = rs.getString("rut_cliente");
+                String sqlCli = "select * from cliente where rut = ?";
+                PreparedStatement psCli = coneLocal.prepareStatement(sqlCli);
+                psCli.setString(1, rut);
+                ResultSet rsCli = psCli.executeQuery();
+                if (rsCli.next()){
+                    cli = new Cliente( //Esto es nuevo porque el profe no lo enseñó así
+                            rsCli.getString(rut),
+                            rsCli.getString("nombre_completo"),
+                            rsCli.getString("telefono"),
+                            rsCli.getString("correo")
+                    );
+                }
+
                 String tipo = rs.getString("tipo");
                 if (tipo.equals("VIDEOJUEGO")) {
                     String formato = rs.getString("formato");
                     String genero = rs.getString("genero");
                     boolean incluyeManual = rs.getBoolean("incluye_manual");
-                    r = new Videojuego(id, nombreProducto, plataforma, diasArriendo, fechaArriendo, estadoArriendo, precioPorDia, formato, genero, incluyeManual);
+                    r = new Videojuego(id, nombreProducto, plataforma, diasArriendo, fechaArriendo, estadoArriendo, precioPorDia, cli, formato, genero, incluyeManual);
                 } else {
                     int cantidadControles = rs.getInt("cantidad_controles");
                     String tipoCableado = rs.getString("tipo_cableado");
-                    r = new ConsolaRetro(id, nombreProducto, plataforma, diasArriendo, fechaArriendo, estadoArriendo, precioPorDia, cantidadControles, tipoCableado);
+                    r = new ConsolaRetro(id, nombreProducto, plataforma, diasArriendo, fechaArriendo, estadoArriendo, precioPorDia, cli, cantidadControles, tipoCableado);
                 }
             }
         } catch (Exception ex) {

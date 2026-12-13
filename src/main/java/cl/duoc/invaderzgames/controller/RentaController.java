@@ -4,6 +4,7 @@ import cl.duoc.invaderzgames.model.Cliente;
 import cl.duoc.invaderzgames.model.ConsolaRetro;
 import cl.duoc.invaderzgames.model.Renta;
 import cl.duoc.invaderzgames.model.Videojuego;
+import cl.duoc.invaderzgames.repository.InvadergamesRepository;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -12,6 +13,7 @@ import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.AnchorPane;
 
+import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 
@@ -110,80 +112,87 @@ public class RentaController {
     boolean editando = false;
 
     private void cargarTabla(){
-        colID.setCellValueFactory(new PropertyValueFactory<>("id"));
-        colTipo.setCellValueFactory(new PropertyValueFactory<>("tipo"));
-        colProducto.setCellValueFactory(new PropertyValueFactory<>("nombreProducto"));
-        colPlataforma.setCellValueFactory(new PropertyValueFactory<>("plataforma"));
-        colDetalles.setCellValueFactory(new PropertyValueFactory<>("detalles"));
-        colCliente.setCellValueFactory(new PropertyValueFactory<>("datos"));
-        colDias.setCellValueFactory(new PropertyValueFactory<>("diasArriendo"));
-        colTotal.setCellValueFactory(new PropertyValueFactory<>("total"));
-        colEstado.setCellValueFactory(new PropertyValueFactory<>("estadoArriendo"));
-        //colButton.setCellValueFactory(new PropertyValueFactory<>(""));
+        try {
+            colID.setCellValueFactory(new PropertyValueFactory<>("id"));
+            colTipo.setCellValueFactory(new PropertyValueFactory<>("tipo"));
+            colProducto.setCellValueFactory(new PropertyValueFactory<>("nombreProducto"));
+            colPlataforma.setCellValueFactory(new PropertyValueFactory<>("plataforma"));
+            colDetalles.setCellValueFactory(new PropertyValueFactory<>("detalles"));
+            colCliente.setCellValueFactory(new PropertyValueFactory<>("datos"));
+            colDias.setCellValueFactory(new PropertyValueFactory<>("diasArriendo"));
+            colTotal.setCellValueFactory(new PropertyValueFactory<>("total"));
+            colEstado.setCellValueFactory(new PropertyValueFactory<>("estadoArriendo"));
+            //colButton.setCellValueFactory(new PropertyValueFactory<>(""));
 
 
-        ObservableList<Renta> datos = FXCollections.observableArrayList(rentas);
-        tableRentas.setItems(datos);
-        tableRentas.refresh(); //Esto no lo vimos en clase
+            ObservableList<Renta> datos = FXCollections.observableArrayList(new InvadergamesRepository().obtenerRentas());
+            tableRentas.setItems(datos);
+            //tableRentas.refresh(); //Esto no lo vimos en clase
+        } catch (Exception e) {
+            labelMensaje.setText(e.getMessage());
+        }
     }
 
     public void initialize() {
-        Cliente cli = new Cliente("985896895","Daniel López Mendoza","988452478","danilopez@gmail.com");
-        ConsolaRetro cr = new ConsolaRetro("CON-0001","Consola SNES","SNES",1,LocalDate.of(2026,2,27), "Reservado", 11111, cli, 2, "RF");
-        ConsolaRetro cr2 = new ConsolaRetro("CON-0002","Consola SEGA","Mega Drive",1,LocalDate.of(2026,2,25), "Reservado", 10111, cli, 2, "RF");
-        ConsolaRetro cr3 = new ConsolaRetro("CON-0003","Consola Nintendo","Nintendo NES",1,LocalDate.of(2026,2,27), "Reservado", 9111, cli, 2, "RF");
-        ConsolaRetro cr4 = new ConsolaRetro("CON-0001","Consola SEGA","Mega Drive",1,LocalDate.of(2001,2,27), "Reservado", 31111, cli, 2, "RF");
-        Videojuego vi = new Videojuego("JUE-0001","Sonic The Hedgehog","Mega Drive",3,LocalDate.of(2001,2,27), "Reservado", 31111, cli, "Disco", "Plataforma", true);
-        Videojuego vi2 = new Videojuego("JUE-0003","Super Mario World","SNES",3,LocalDate.of(2016,2,27), "Reservado", 31111, cli, "Disco", "Plataforma", true);
-        rentas.add(cr);
-        rentas.add(cr2);
-        rentas.add(cr3);
-        rentas.add(cr4);
-        rentas.add(vi);
-        rentas.add(vi2);
+        try {
+            cargarTabla();
 
-        cargarTabla();
+            Cliente cli = new Cliente("985896895", "Daniel López Mendoza", "988452478", "danilopez@gmail.com");
+            ConsolaRetro cr = new ConsolaRetro("CON-0001", "Consola SNES", "SNES", 1, LocalDate.of(2026, 2, 27), "Reservado", 11111, cli, 2, "RF");
+            ConsolaRetro cr2 = new ConsolaRetro("CON-0002", "Consola SEGA", "Mega Drive", 1, LocalDate.of(2026, 2, 25), "Reservado", 10111, cli, 2, "RF");
+            ConsolaRetro cr3 = new ConsolaRetro("CON-0003", "Consola Nintendo", "Nintendo NES", 1, LocalDate.of(2026, 2, 27), "Reservado", 9111, cli, 2, "RF");
+            ConsolaRetro cr4 = new ConsolaRetro("CON-0001", "Consola SEGA", "Mega Drive", 1, LocalDate.of(2001, 2, 27), "Reservado", 31111, cli, 2, "RF");
+            Videojuego vi = new Videojuego("JUE-0001", "Sonic The Hedgehog", "Mega Drive", 3, LocalDate.of(2001, 2, 27), "Reservado", 31111, cli, "Disco", "Plataforma", true);
+            Videojuego vi2 = new Videojuego("JUE-0003", "Super Mario World", "SNES", 3, LocalDate.of(2016, 2, 27), "Reservado", 31111, cli, "Disco", "Plataforma", true);
+            rentas.add(cr);
+            rentas.add(cr2);
+            rentas.add(cr3);
+            rentas.add(cr4);
+            rentas.add(vi);
+            rentas.add(vi2);
 
-        radioConsola.setOnAction(event -> {
-            anchorConsola.setDisable(false);
-            anchorVideojuego.setDisable(true);
-            fieldID.setText("CON-");//Esto se va a cambiar pronto, se eliminarán los 0000
-            fieldNomProducto.setDisable(true);
-        });
-        radioVideojuego.setOnAction(event -> {
-            anchorConsola.setDisable(true);
-            anchorVideojuego.setDisable(false);
-            fieldID.setText("JUE-");
-            fieldNomProducto.setDisable(false);
-        });
-        comboPlataforma.getItems().addAll("SNES", "Mega Drive", "Nintendo NES", "GameBoy Color", "Atari 5200");
-        comboGenero.getItems().addAll("Plataformas", "Acción", "RPG", "Lucha", "Deportes");
-        comboTipoCableado.getItems().addAll("AV Compuesto", "HDMI Adaptado", "RF");
 
-        fieldRut.setOnMouseEntered(event -> {
-            labelMensaje.setText("El RUT debe ser escrito sin guiones ni puntos");
-        });
-        fieldRut.setOnMouseExited(event -> {
-            labelMensaje.setText("");
-        });
 
-        fieldTelefonoCliente.setOnMouseEntered(event -> {
-            labelMensaje.setText("El número de teléfono debe ser escrito todo junto");
-        });
-        fieldTelefonoCliente.setOnMouseExited(event -> {
-            labelMensaje.setText("");
-        });
+            radioConsola.setOnAction(event -> {
+                anchorConsola.setDisable(false);
+                anchorVideojuego.setDisable(true);
+                fieldID.setText("CON-");//Esto se va a cambiar pronto, se eliminarán los 0000
+                fieldNomProducto.setDisable(true);
+            });
+            radioVideojuego.setOnAction(event -> {
+                anchorConsola.setDisable(true);
+                anchorVideojuego.setDisable(false);
+                fieldID.setText("JUE-");
+                fieldNomProducto.setDisable(false);
+            });
+            comboPlataforma.getItems().addAll("SNES", "Mega Drive", "Nintendo NES", "GameBoy Color", "Atari 5200");
+            comboGenero.getItems().addAll("Plataformas", "Acción", "RPG", "Lucha", "Deportes");
+            comboTipoCableado.getItems().addAll("AV Compuesto", "HDMI Adaptado", "RF");
 
-        buttonRegistrar.setOnMouseExited(event -> {
-            labelMensaje.setText("");
-        });
+            fieldRut.setOnMouseEntered(event -> {
+                labelMensaje.setText("El RUT debe ser escrito sin guiones ni puntos");
+            });
+            fieldRut.setOnMouseExited(event -> {
+                labelMensaje.setText("");
+            });
 
-        tableRentas.setOnMouseClicked(event -> {
-            Renta r = tableRentas.getSelectionModel().getSelectedItem();
-            fieldBuscar.setText(r.getId());
-            //labelMensaje.setText("Cambia datos en el panel izquierdo y después haz clic en el botón Editar");
-            System.out.println(r);
-        });
+            fieldTelefonoCliente.setOnMouseEntered(event -> {
+                labelMensaje.setText("El número de teléfono debe ser escrito todo junto");
+            });
+            fieldTelefonoCliente.setOnMouseExited(event -> {
+                labelMensaje.setText("");
+            });
+
+            buttonRegistrar.setOnMouseExited(event -> {
+                labelMensaje.setText("");
+            });
+
+            tableRentas.setOnMouseClicked(event -> {
+                Renta r = tableRentas.getSelectionModel().getSelectedItem();
+                fieldBuscar.setText(r.getId());
+                //labelMensaje.setText("Cambia datos en el panel izquierdo y después haz clic en el botón Editar");
+                System.out.println(r);
+            });
 
         /*
         Cliente clienteEjemplo = new Cliente("999999999","No Name","999999999","example@correo.com");
@@ -234,6 +243,9 @@ public class RentaController {
             }
         });
         */
+        } catch (Exception e) {
+            labelMensaje.setText(e.getMessage());
+        }
     }
 
     private void limpiar(){
@@ -316,7 +328,7 @@ public class RentaController {
 
 
             //Sant****, el "seManda" es el que se debe cambiar por el "boolean resp..., todos los "add" serán puestos como el metodo sacado del repository
-            boolean seManda = rentas.add(r);
+            boolean seManda = new InvadergamesRepository().agregarRenta(r);
             if (seManda){
                 limpiar();
                 cargarTabla();
