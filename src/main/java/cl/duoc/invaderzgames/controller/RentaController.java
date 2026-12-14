@@ -127,7 +127,7 @@ public class RentaController {
 
             ObservableList<Renta> datos = FXCollections.observableArrayList(new InvadergamesRepository().obtenerRentas());
             tableRentas.setItems(datos);
-            //tableRentas.refresh(); //Esto no lo vimos en clase
+            tableRentas.refresh(); //Esto no lo vimos en clase
         } catch (Exception e) {
             labelMensaje.setText(e.getMessage());
         }
@@ -327,12 +327,14 @@ public class RentaController {
             }
 
 
-            //Sant****, el "seManda" es el que se debe cambiar por el "boolean resp..., todos los "add" serán puestos como el metodo sacado del repository
+            //Santiago, la variable "seManda" es el que se debe cambiar por el "boolean resp..., todos los "add" serán puestos como el metodo sacado del repository
             boolean seManda = new InvadergamesRepository().agregarRenta(r);
             if (seManda){
                 limpiar();
                 cargarTabla();
                 labelMensaje.setText("RENTA AGREGADA");
+            }else{
+                labelMensaje.setText("RENTA NO AGREGADA");
             }
         } catch (NumberFormatException nfe){
             labelMensaje.setText("Complete todos los campos");

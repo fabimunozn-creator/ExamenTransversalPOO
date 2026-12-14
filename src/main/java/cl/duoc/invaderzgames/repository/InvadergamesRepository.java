@@ -23,25 +23,23 @@ public class InvadergamesRepository {
         try {
             coneLocal = new Conexion().getCone();
 
-            /*
             String sql2 = "insert into cliente(rut, nombre_completo, telefono, correo)\n" +
-                            "values(?,?,?,?)";
+                          "values(?,?,?,?)";
             PreparedStatement ps2 = coneLocal.prepareStatement(sql2);
             ps2.setString(1, cli.getRut());
             ps2.setString(2, cli.getNombreCompleto());
             ps2.setString(3, cli.getTelefono());
             ps2.setString(4, cli.getCorreo());
-
-            int i2 = ps2.executeUpdate();
-            if (i2 == 1) {
-                resp = true;
-            }
-            */
+            ps2.executeUpdate();
 
             String sql = "INSERT INTO renta(id, nombre_producto, plataforma, dias_arriendo, fecha_arriendo, estado_arriendo, precio_por_dia, tipo, formato, genero, incluye_manual, cantidad_controles, tipo_cableado, rut_cliente)\n" +
                          "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)\n";
             PreparedStatement ps = coneLocal.prepareStatement(sql);
+            System.out.println(ps);
+
             ps.setString(1, r.getId());
+            System.out.println();
+
             ps.setString(2, r.getNombreProducto());
             ps.setString(3, r.getPlataforma());
             ps.setInt(4, r.getDiasArriendo());
@@ -50,28 +48,21 @@ public class InvadergamesRepository {
             ps.setInt(7, r.getPrecioPorDia());
 
             if (r instanceof Videojuego vj) {
-                ps.setString(8, "VIDEOJUEGO");
+                ps.setString(8, "Videojuego");
                 ps.setString(9, vj.getFormato());
                 ps.setString(10, vj.getGenero());
                 ps.setBoolean(11, vj.isIncluyeManual());
                 ps.setNull(12, Types.INTEGER);
                 ps.setNull(13, Types.VARCHAR);
             } else if (r instanceof ConsolaRetro cr) {
-                ps.setString(8, "CONSOLA");
+                ps.setString(8, "ConsolaRetro");
                 ps.setNull(9, Types.VARCHAR);
                 ps.setNull(10, Types.VARCHAR);
                 ps.setNull(11, Types.BOOLEAN);
                 ps.setInt(12, cr.getCantidadControles());
                 ps.setString(13, cr.getTipoCableado());
             }
-            /*
-            String dml = "select * from cliente where rut = ?";
-            ResultSet rs = ps2.executeQuery(dml);
 
-
-
-            ps.setString(14, rs.getString(1));
-            */
             ps.setString(14, cli.getRut());
 
             int i = ps.executeUpdate();
@@ -103,14 +94,14 @@ public class InvadergamesRepository {
             ps.setInt(6, r.getPrecioPorDia());
 
             if (r instanceof Videojuego vj) {
-                ps.setString(7, "VIDEOJUEGO");
+                ps.setString(7, "Videojuego");
                 ps.setString(8, vj.getFormato());
                 ps.setString(9, vj.getGenero());
                 ps.setBoolean(10, vj.isIncluyeManual());
                 ps.setNull(11, Types.INTEGER);
                 ps.setNull(12, Types.VARCHAR);
             } else if (r instanceof ConsolaRetro cr) {
-                ps.setString(7, "CONSOLA");
+                ps.setString(7, "ConsolaRetro");
                 ps.setNull(8, Types.VARCHAR);
                 ps.setNull(9, Types.VARCHAR);
                 ps.setNull(10, Types.BOOLEAN);
@@ -279,7 +270,7 @@ public class InvadergamesRepository {
                 }
 
                 String tipo = rs.getString("tipo");
-                if (tipo.equals("VIDEOJUEGO")) {
+                if (tipo.equals("Videojuego")) {
                     String formato = rs.getString("formato");
                     String genero = rs.getString("genero");
                     boolean incluyeManual = rs.getBoolean("incluye_manual");
