@@ -262,7 +262,7 @@ public class InvadergamesRepository {
                 ResultSet rsCli = psCli.executeQuery();
                 if (rsCli.next()){
                     cli = new Cliente( //Esto es nuevo porque el profe no lo enseñó así
-                            rsCli.getString(rut),
+                            rsCli.getString("rut"),
                             rsCli.getString("nombre_completo"),
                             rsCli.getString("telefono"),
                             rsCli.getString("correo")
@@ -284,9 +284,7 @@ public class InvadergamesRepository {
         } catch (Exception ex) {
             System.err.println(ex.getMessage());
         } finally {
-            if (coneLocal != null) {
-                coneLocal.close();
-            }
+            coneLocal.close();
         }
         return r;
     }

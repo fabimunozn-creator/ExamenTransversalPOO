@@ -359,37 +359,38 @@ public class RentaController {
                     return;
                 }
 
-                for (Renta r : rentas) {
-                    if (r.getId().equalsIgnoreCase(id)) {
-
-                        fieldID.setText(r.getId());
-                        fieldNomProducto.setText(r.getNombreProducto());
-                        fieldPrecioDia.setText(r.getPrecioPorDia() + "");
-                        fieldDiasArriendo.setText(r.getDiasArriendo() + "");
-                        comboPlataforma.setValue(r.getPlataforma());
-                        dateFechaArriendo.setValue(r.getFechaArriendo());
-
-                        radioVideojuego.setDisable(true);
-                        radioConsola.setDisable(true);
-
-                        if (r instanceof Videojuego vj) {
-                            if (vj.getFormato().equalsIgnoreCase("Disco")) {
-                                radioDisco.setSelected(true);
-                            } else if (vj.getFormato().equalsIgnoreCase("Cartucho")) {
-                                radioCartucho.setSelected(true);
-                            }
-                            comboGenero.setValue(vj.getGenero());
-                            checkManual.setSelected(vj.isIncluyeManual());
-                            anchorVideojuego.setDisable(false);
-                        } else if (r instanceof ConsolaRetro cr) {
-                            radioConsola.setSelected(false);
-                            fieldNumControles.setText(cr.getCantidadControles() + "");
-                            comboTipoCableado.setValue(cr.getTipoCableado());
-                            anchorConsola.setDisable(false);
-                        }
-
-                    }
+                Renta r = new InvadergamesRepository().obtenerRenta(id);
+                if (r == null){
+                    labelMensaje.setText("Renta no existe");
+                    return;
                 }
+
+                fieldID.setText(r.getId());
+                fieldNomProducto.setText(r.getNombreProducto());
+                fieldPrecioDia.setText(r.getPrecioPorDia() + "");
+                fieldDiasArriendo.setText(r.getDiasArriendo() + "");
+                comboPlataforma.setValue(r.getPlataforma());
+                dateFechaArriendo.setValue(r.getFechaArriendo());
+
+                radioVideojuego.setDisable(true);
+                radioConsola.setDisable(true);
+
+                if (r instanceof Videojuego vj) {
+                    if (vj.getFormato().equalsIgnoreCase("Disco")) {
+                        radioDisco.setSelected(true);
+                    } else if (vj.getFormato().equalsIgnoreCase("Cartucho")) {
+                        radioCartucho.setSelected(true);
+                    }
+                    comboGenero.setValue(vj.getGenero());
+                    checkManual.setSelected(vj.isIncluyeManual());
+                    anchorVideojuego.setDisable(false);
+                } else if (r instanceof ConsolaRetro cr) {
+                    radioConsola.setSelected(false);
+                    fieldNumControles.setText(cr.getCantidadControles() + "");
+                    comboTipoCableado.setValue(cr.getTipoCableado());
+                    anchorConsola.setDisable(false);
+                }
+
                 fieldID.setDisable(true);
             }else{
                 limpiar();
@@ -415,11 +416,14 @@ public class RentaController {
                 return;
             }
 
-            boolean seBorro = rentas.remove(r);
+            boolean seBorro = new InvadergamesRepository().eliminarRenta(r.getId());
             if (seBorro){
                 cargarTabla();
                 limpiar();
                 labelMensaje.setText("RENTA ELIMINADA");
+            }
+            else{
+                labelMensaje.setText("OCURRIÓ UN ERROR");
             }
 
         } catch (Exception e) {
@@ -429,6 +433,7 @@ public class RentaController {
     }
 
     public void editarRenta() {
+        Renta r = null;
         try{
             String id = fieldID.getText();
 
@@ -436,40 +441,45 @@ public class RentaController {
                 labelMensaje.setText("Debe haber un ID de renta para ser editado");
                 return;
             }
+            Renta r2 = new InvadergamesRepository().obtenerRenta(id);
+            Cliente clie = r2.getCliente();
 
-            for (Renta r : rentas){
-                System.out.println(r);
-                if(r.getId().equalsIgnoreCase(id)){
+            String plat = comboPlataforma.getValue();
+            LocalDate fecha = dateFechaArriendo.getValue();
+            int prec = Integer.parseInt(fieldPrecioDia.getText());
+            int dias = Integer.parseInt(fieldDiasArriendo.getText());
+            if(radioConsola.isSelected()) {
+                int controles = Integer.parseInt(fieldNumControles.getText());
+                String cableado = comboTipoCableado.getValue();
 
-                    r.setPlataforma(comboPlataforma.getValue());
-                    r.setFechaArriendo(dateFechaArriendo.getValue());
-                    r.setPrecioPorDia(Integer.parseInt(fieldPrecioDia.getText()));
-                    r.setDiasArriendo(Integer.parseInt(fieldDiasArriendo.getText()));
-                    if(r instanceof ConsolaRetro cr){
-                        cr.setCantidadControles(Integer.parseInt(fieldNumControles.getText()));
-                        cr.setTipoCableado(comboTipoCableado.getValue());
-                    } else if (r instanceof Videojuego vj) {
-                        if(radioDisco.isSelected()){
-                            vj.setFormato("Disco");
-                        } else if (radioCartucho.isSelected()) {
-                            vj.setFormato("Cartucho");
-                        }
-                        vj.setGenero(comboGenero.getValue());
-                        vj.setIncluyeManual(checkManual.isSelected());
-                    }
-                    Cliente clie = r.getCliente();
-                    r.setCliente(clie);
-                    radioConsola.setDisable(false);
-                    radioVideojuego.setDisable(false);
-                    break;
+                r = new ConsolaRetro(id, r2.getNombreProducto(), plat, dias, fecha, r2.getEstadoArriendo(), prec, clie, controles, cableado);
+
+            } else if (radioVideojuego.isSelected()) {
+                String format = "";
+                if(radioDisco.isSelected()){
+                    format = "Disco";
+                } else if (radioCartucho.isSelected()) {
+                    format = "Cartucho";
                 }
+                String gen = comboGenero.getValue();
+                boolean manual = checkManual.isSelected();
+
+                r = new Videojuego(id, r2.getNombreProducto(), plat, dias, fecha, r2.getEstadoArriendo(), prec, clie, format, gen, manual);
             }
-            limpiar();
-            anchorCliente.setDisable(false);
-            labelMensaje.setText("RENTA EDITADA");
-            //mostrarMensaje("Renta Editada");
-            cargarTabla();
-            fieldID.setDisable(false);
+            radioConsola.setDisable(false);
+            radioVideojuego.setDisable(false);
+
+            boolean seCambio = new InvadergamesRepository().modificarRenta(r);
+            if (seCambio) {
+                limpiar();
+                anchorCliente.setDisable(false);
+                labelMensaje.setText("RENTA EDITADA");
+                //mostrarMensaje("Renta Editada");
+                cargarTabla();
+                fieldID.setDisable(false);
+            }else{
+                labelMensaje.setText("LA RENTA NO SE CAMBIÓ");
+            }
         } catch (Exception e) {
             labelMensaje.setText(e.getMessage());
         }
