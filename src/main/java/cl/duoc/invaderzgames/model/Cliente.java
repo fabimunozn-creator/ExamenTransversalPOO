@@ -32,7 +32,7 @@ public class Cliente {
         boolean TieneSoloNumeros = true;
         //A continuación viene un código que fue sacado de https://medium.com/@AlexanderObregon/checking-if-text-contains-only-numbers-in-java-0cbca63ba3bc
         for (int i = 0; i < rut.length()-1; i++){
-            System.out.println(i +" "+ rut.charAt(i));
+            //System.out.println(i +" "+ rut.charAt(i));
             if (Character.isLetter(rut.charAt(i))) { //Se comprueba que el caracter dentro del rut sea un dígito, con los 8 primeros caracteres
                 TieneSoloNumeros = false;
             }

@@ -48,7 +48,7 @@ public abstract class Renta implements Verificable{
             }
         }
         this.id = id;
-        System.out.println(this.id);
+        //System.out.println(this.id);
     }
 
     public String getNombreProducto() {

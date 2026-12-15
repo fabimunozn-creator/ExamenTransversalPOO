@@ -1,9 +1,6 @@
 package cl.duoc.invaderzgames.controller;
 
-import cl.duoc.invaderzgames.model.Cliente;
-import cl.duoc.invaderzgames.model.ConsolaRetro;
-import cl.duoc.invaderzgames.model.Renta;
-import cl.duoc.invaderzgames.model.Videojuego;
+import cl.duoc.invaderzgames.model.*;
 import cl.duoc.invaderzgames.repository.InvadergamesRepository;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -111,8 +108,23 @@ public class RentaController {
     ArrayList<Renta> rentas = new ArrayList<>();
     boolean editando = false;
 
+    GestorRentasYClientes gryc = new GestorRentasYClientes();
+
     private void cargarTabla(){
         try {
+
+            //Esto lo tengo que a corregir
+            /*
+
+            gryc.setNumConsolas(gryc.getNumConsolas());
+            gryc.setNumVideojuegos(gryc.getNumVideojuegos());
+            */
+            labelJuegosActivos.setText(gryc.getNumVideojuegos()+" de 15");
+            labelConsolasActivas.setText(gryc.getNumConsolas()+" de 6");
+
+            System.out.println("GRYC NUMERO DE JUEGOS = "+gryc.getNumVideojuegos());
+            System.out.println("GRYC NUMERO DE CONSOLAS = "+gryc.getNumConsolas());
+
             colID.setCellValueFactory(new PropertyValueFactory<>("id"));
             colTipo.setCellValueFactory(new PropertyValueFactory<>("tipo"));
             colProducto.setCellValueFactory(new PropertyValueFactory<>("nombreProducto"));
@@ -127,6 +139,7 @@ public class RentaController {
 
             ObservableList<Renta> datos = FXCollections.observableArrayList(new InvadergamesRepository().obtenerRentas());
             tableRentas.setItems(datos);
+
             tableRentas.refresh(); //Esto no lo vimos en clase
         } catch (Exception e) {
             labelMensaje.setText(e.getMessage());
@@ -135,6 +148,7 @@ public class RentaController {
 
     public void initialize() {
         try {
+
             cargarTabla();
 
             Cliente cli = new Cliente("985896895", "Daniel López Mendoza", "988452478", "danilopez@gmail.com");
@@ -191,7 +205,7 @@ public class RentaController {
                 Renta r = tableRentas.getSelectionModel().getSelectedItem();
                 fieldBuscar.setText(r.getId());
                 //labelMensaje.setText("Cambia datos en el panel izquierdo y después haz clic en el botón Editar");
-                System.out.println(r);
+
             });
 
         /*
@@ -300,7 +314,6 @@ public class RentaController {
                 String correo = fieldCorreoCliente.getText();
 
                 String telefono = fieldTelefonoCliente.getText();
-                System.out.println(telefono.length());
                 cli = new Cliente(rut,nomCli,telefono,correo);
             }catch(NumberFormatException nfe){
                 labelMensaje.setText("Complete los campos del Cliente");
@@ -332,6 +345,7 @@ public class RentaController {
             if (seManda){
                 limpiar();
                 cargarTabla();
+
                 labelMensaje.setText("RENTA AGREGADA");
             }else{
                 labelMensaje.setText("RENTA NO AGREGADA");
@@ -424,6 +438,7 @@ public class RentaController {
             if (seBorro){
                 cargarTabla();
                 limpiar();
+
                 labelMensaje.setText("RENTA ELIMINADA");
             }
             else{
@@ -469,7 +484,6 @@ public class RentaController {
 
                 r = new Videojuego(id, r.getNombreProducto(), plat, dias, fecha, r.getEstadoArriendo(), prec, clie, format, gen, manual);
             }
-            System.out.println(r);
 
             radioConsola.setDisable(false);
             radioVideojuego.setDisable(false);
@@ -484,7 +498,6 @@ public class RentaController {
                 fieldID.setDisable(false);
             }else{
                 labelMensaje.setText("LA RENTA NO SE CAMBIÓ");
-                System.out.println();
             }
         } catch (Exception e) {
             labelMensaje.setText(e.getMessage());

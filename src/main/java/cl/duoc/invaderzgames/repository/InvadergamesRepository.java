@@ -35,10 +35,9 @@ public class InvadergamesRepository {
             String sql = "INSERT INTO renta(id, nombre_producto, plataforma, dias_arriendo, fecha_arriendo, estado_arriendo, precio_por_dia, tipo, formato, genero, incluye_manual, cantidad_controles, tipo_cableado, rut_cliente)\n" +
                          "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)\n";
             PreparedStatement ps = coneLocal.prepareStatement(sql);
-            System.out.println(ps);
+
 
             ps.setString(1, r.getId());
-            System.out.println();
 
             ps.setString(2, r.getNombreProducto());
             ps.setString(3, r.getPlataforma());
@@ -152,36 +151,24 @@ public class InvadergamesRepository {
         ArrayList<Renta> rentas = new ArrayList<>();
         try {
             coneLocal = new Conexion().getCone();
-            System.out.println("conelocal");
             String sql = "SELECT * FROM renta";
-            System.out.println("sql");
             PreparedStatement ps = coneLocal.prepareStatement(sql);
-            System.out.println("ps");
             ResultSet rs = ps.executeQuery();
-            System.out.println("query");
             while (rs.next()) {
                 Renta r = null;
 
                 String id = rs.getString("id");
-                System.out.println(id);
-
                 String nombreProducto = rs.getString("nombre_producto");
-                System.out.println(nombreProducto);
 
                 String plataforma = rs.getString("plataforma");
-                System.out.println(plataforma);
 
                 int diasArriendo = rs.getInt("dias_arriendo");
-                System.out.println(diasArriendo);
 
                 LocalDate fechaArriendo = rs.getDate("fecha_arriendo").toLocalDate();
-                System.out.println(fechaArriendo);
 
                 String estadoArriendo = rs.getString("estado_arriendo");
-                System.out.println(estadoArriendo);
 
                 int precioPorDia = rs.getInt("precio_por_dia");
-                System.out.println(precioPorDia);
 
 
                 Cliente cliente = null;
@@ -200,34 +187,25 @@ public class InvadergamesRepository {
                 }
 
                 String tipo = rs.getString("tipo");
-                System.out.println(tipo);
 
                 if (tipo.equals("Videojuego")) {
                     String formato = rs.getString("formato");
-                    System.out.println(formato);
 
                     String genero = rs.getString("genero");
-                    System.out.println(genero);
 
                     boolean incluyeManual = rs.getBoolean("incluye_manual");
-                    System.out.println(incluyeManual);
 
                     r = new Videojuego(id, nombreProducto, plataforma, diasArriendo, fechaArriendo, estadoArriendo, precioPorDia, cliente, formato, genero, incluyeManual);
-                    System.out.println(r);
 
                 } else if(tipo.equals("ConsolaRetro")){
                     int cantidadControles = rs.getInt("cantidad_controles");
-                    System.out.println(cantidadControles);
 
                     String tipoCableado = rs.getString("tipo_cableado");
-                    System.out.println(tipoCableado);
 
                     r = new ConsolaRetro(id, nombreProducto, plataforma, diasArriendo, fechaArriendo, estadoArriendo, precioPorDia, cliente, cantidadControles, tipoCableado);
-                    System.out.println(r);
                 }
                 boolean seLogro = rentas.add(r);
                 if (!seLogro){
-                    System.out.println("Algo pasó");
                     throw new IllegalStateException("Algo pasó");
                 }
             }
