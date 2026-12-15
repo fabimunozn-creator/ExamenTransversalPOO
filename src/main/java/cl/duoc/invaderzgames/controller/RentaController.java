@@ -109,26 +109,26 @@ public class RentaController {
     boolean editando = false;
 
 
+    GestorRentasYClientes gryc = new GestorRentasYClientes();
+
+    public RentaController() throws SQLException {
+    }
+
+
+
+
 
     private void cargarTabla(){
         try {
 
-            //Esto lo tengo quea corregir
+
+            labelJuegosActivos.setText(gryc.getNumVideojuegos() + " de 15");
+            labelConsolasActivas.setText(gryc.getNumConsolas() + " de 6");
+
+            System.out.println("GRYC NUMERO DE JUEGOS = " + gryc.getNumVideojuegos());
+            System.out.println("GRYC NUMERO DE CONSOLAS = " + gryc.getNumConsolas());
 
 
-            try{
-                GestorRentasYClientes gryc = new GestorRentasYClientes();
-                //gryc.setNumConsolas(gryc.getNumConsolas());
-                //gryc.setNumVideojuegos(gryc.getNumVideojuegos());
-
-                labelJuegosActivos.setText(gryc.getNumVideojuegos() + " de 15");
-                labelConsolasActivas.setText(gryc.getNumConsolas() + " de 6");
-
-                System.out.println("GRYC NUMERO DE JUEGOS = " + gryc.getNumVideojuegos());
-                System.out.println("GRYC NUMERO DE CONSOLAS = " + gryc.getNumConsolas());
-            } catch (Exception e) {
-                labelMensaje.setText("No se puede hacer el conteo de rentas, o no está la base de datos");
-            }
 
             colID.setCellValueFactory(new PropertyValueFactory<>("id"));
             colTipo.setCellValueFactory(new PropertyValueFactory<>("tipo"));
@@ -306,6 +306,7 @@ public class RentaController {
             Renta r = null;
             Cliente cli = null;
 
+
             String id = fieldID.getText();
             String plataforma = comboPlataforma.getValue();
             int diasArriendo = Integer.parseInt(fieldDiasArriendo.getText());
@@ -335,11 +336,18 @@ public class RentaController {
                 }
                 String genero = comboGenero.getValue();
                 boolean manual = checkManual.isSelected();
+                if (gryc.getNumVideojuegos() >=15 ){
+                    throw new IllegalAccessException("No se pueden agregar más videojuegos");
+                }
 
                 r = new Videojuego(id, nom, plataforma, diasArriendo, fecha, estadoArriendo, precio, cli, formato, genero, manual);
             } else if (radioConsola.isSelected()) {
                 int numControles = Integer.parseInt(fieldNumControles.getText());
                 String cableado = comboTipoCableado.getValue();
+
+                if(gryc.getNumConsolas() >= 6){
+                    throw new IllegalAccessException("No se pueden agregar más consolas");
+                }
 
                 r = new ConsolaRetro(id,"Consola " +plataforma, plataforma, diasArriendo, fecha, estadoArriendo, precio, cli, numControles, cableado);
             }
