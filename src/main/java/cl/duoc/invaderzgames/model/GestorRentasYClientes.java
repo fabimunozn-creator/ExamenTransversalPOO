@@ -8,31 +8,13 @@ import java.util.ArrayList;
 public class GestorRentasYClientes {
     private int numConsolas;
     private int numVideojuegos;
-
-
-    public GestorRentasYClientes(){
-
-    }
-
-    public int getNumConsolas() {
-        return numConsolas;
-    }
-
-    public int getNumVideojuegos() {
-        return numVideojuegos;
-    }
-
-    public void setNumConsolas(int numConsolas) {
-        this.numConsolas = numConsolas;
-    }
-
-    public void setNumVideojuegos(int numVideojuegos) {
-        this.numVideojuegos = numVideojuegos;
-    }
-
     ArrayList<Renta> rentas;
 
-    {
+
+    public GestorRentasYClientes() throws SQLException{
+        setNumVideojuegos(numVideojuegos);
+        setNumConsolas(numConsolas);
+        setRentas(rentas);
         try {
             rentas = new InvadergamesRepository().obtenerRentas();
 
@@ -56,5 +38,32 @@ public class GestorRentasYClientes {
         } catch (SQLException e) {
             System.err.println("La Lista de rentas no existe");
         }
+
+
     }
+
+    public int getNumConsolas() {
+        return numConsolas;
+    }
+
+    public int getNumVideojuegos() {
+        return numVideojuegos;
+    }
+
+    private void setNumConsolas(int numConsolas) {
+        this.numConsolas = numConsolas;
+    }
+
+    private void setNumVideojuegos(int numVideojuegos) {
+        this.numVideojuegos = numVideojuegos;
+    }
+
+    public ArrayList<Renta> getRentas() {
+        return rentas;
+    }
+
+    private void setRentas(ArrayList<Renta> rentas) {
+        this.rentas = rentas;
+    }
+
 }

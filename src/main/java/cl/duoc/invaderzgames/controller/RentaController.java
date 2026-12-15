@@ -108,22 +108,27 @@ public class RentaController {
     ArrayList<Renta> rentas = new ArrayList<>();
     boolean editando = false;
 
-    GestorRentasYClientes gryc = new GestorRentasYClientes();
+
 
     private void cargarTabla(){
         try {
 
-            //Esto lo tengo que a corregir
-            /*
+            //Esto lo tengo quea corregir
 
-            gryc.setNumConsolas(gryc.getNumConsolas());
-            gryc.setNumVideojuegos(gryc.getNumVideojuegos());
-            */
-            labelJuegosActivos.setText(gryc.getNumVideojuegos()+" de 15");
-            labelConsolasActivas.setText(gryc.getNumConsolas()+" de 6");
 
-            System.out.println("GRYC NUMERO DE JUEGOS = "+gryc.getNumVideojuegos());
-            System.out.println("GRYC NUMERO DE CONSOLAS = "+gryc.getNumConsolas());
+            try{
+                GestorRentasYClientes gryc = new GestorRentasYClientes();
+                //gryc.setNumConsolas(gryc.getNumConsolas());
+                //gryc.setNumVideojuegos(gryc.getNumVideojuegos());
+
+                labelJuegosActivos.setText(gryc.getNumVideojuegos() + " de 15");
+                labelConsolasActivas.setText(gryc.getNumConsolas() + " de 6");
+
+                System.out.println("GRYC NUMERO DE JUEGOS = " + gryc.getNumVideojuegos());
+                System.out.println("GRYC NUMERO DE CONSOLAS = " + gryc.getNumConsolas());
+            } catch (Exception e) {
+                labelMensaje.setText("No se puede hacer el conteo de rentas, o no está la base de datos");
+            }
 
             colID.setCellValueFactory(new PropertyValueFactory<>("id"));
             colTipo.setCellValueFactory(new PropertyValueFactory<>("tipo"));
