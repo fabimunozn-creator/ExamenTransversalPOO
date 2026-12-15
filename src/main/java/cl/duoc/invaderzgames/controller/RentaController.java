@@ -376,6 +376,8 @@ public class RentaController {
                 radioConsola.setDisable(true);
 
                 if (r instanceof Videojuego vj) {
+                    radioVideojuego.setSelected(true);
+
                     if (vj.getFormato().equalsIgnoreCase("Disco")) {
                         radioDisco.setSelected(true);
                     } else if (vj.getFormato().equalsIgnoreCase("Cartucho")) {
@@ -385,6 +387,8 @@ public class RentaController {
                     checkManual.setSelected(vj.isIncluyeManual());
                     anchorVideojuego.setDisable(false);
                 } else if (r instanceof ConsolaRetro cr) {
+                    radioConsola.setSelected(true);
+
                     radioConsola.setSelected(false);
                     fieldNumControles.setText(cr.getCantidadControles() + "");
                     comboTipoCableado.setValue(cr.getTipoCableado());
@@ -433,7 +437,6 @@ public class RentaController {
     }
 
     public void editarRenta() {
-        Renta r = null;
         try{
             String id = fieldID.getText();
 
@@ -441,8 +444,8 @@ public class RentaController {
                 labelMensaje.setText("Debe haber un ID de renta para ser editado");
                 return;
             }
-            Renta r2 = new InvadergamesRepository().obtenerRenta(id);
-            Cliente clie = r2.getCliente();
+            Renta r = new InvadergamesRepository().obtenerRenta(id);
+            Cliente clie = r.getCliente();
 
             String plat = comboPlataforma.getValue();
             LocalDate fecha = dateFechaArriendo.getValue();
@@ -452,7 +455,7 @@ public class RentaController {
                 int controles = Integer.parseInt(fieldNumControles.getText());
                 String cableado = comboTipoCableado.getValue();
 
-                r = new ConsolaRetro(id, r2.getNombreProducto(), plat, dias, fecha, r2.getEstadoArriendo(), prec, clie, controles, cableado);
+                r = new ConsolaRetro(id, r.getNombreProducto(), plat, dias, fecha, r.getEstadoArriendo(), prec, clie, controles, cableado);
 
             } else if (radioVideojuego.isSelected()) {
                 String format = "";
@@ -464,8 +467,10 @@ public class RentaController {
                 String gen = comboGenero.getValue();
                 boolean manual = checkManual.isSelected();
 
-                r = new Videojuego(id, r2.getNombreProducto(), plat, dias, fecha, r2.getEstadoArriendo(), prec, clie, format, gen, manual);
+                r = new Videojuego(id, r.getNombreProducto(), plat, dias, fecha, r.getEstadoArriendo(), prec, clie, format, gen, manual);
             }
+            System.out.println(r);
+
             radioConsola.setDisable(false);
             radioVideojuego.setDisable(false);
 
@@ -479,6 +484,7 @@ public class RentaController {
                 fieldID.setDisable(false);
             }else{
                 labelMensaje.setText("LA RENTA NO SE CAMBIÓ");
+                System.out.println();
             }
         } catch (Exception e) {
             labelMensaje.setText(e.getMessage());

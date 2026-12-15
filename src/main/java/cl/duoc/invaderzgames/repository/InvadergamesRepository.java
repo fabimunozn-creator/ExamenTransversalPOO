@@ -109,7 +109,8 @@ public class InvadergamesRepository {
                 ps.setString(12, cr.getTipoCableado());
             }
 
-            ps.setString(13, r.getId());
+            ps.setString(13, r.getCliente().getRut());
+            ps.setString(14, r.getId());
 
             int i = ps.executeUpdate();
             if (i == 1) {
