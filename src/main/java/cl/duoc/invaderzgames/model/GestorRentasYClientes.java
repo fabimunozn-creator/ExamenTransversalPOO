@@ -61,6 +61,19 @@ public class GestorRentasYClientes {
         if (numConsolas > 6){
             throw new IllegalArgumentException("No pueden haber más de 6 consolas registradas");
         }
+
     }
+    public int contarRentasPorCliente(String rut) throws SQLException{
+        rentas = new InvadergamesRepository().obtenerRentas();
+        int contador = 0;
+        for (Renta r : rentas){
+            if(r.getCliente().getRut().equals(rut)){
+                contador++;
+                System.out.println(contador);
+            }
+        }
+        return contador;
+    }
+
 
 }

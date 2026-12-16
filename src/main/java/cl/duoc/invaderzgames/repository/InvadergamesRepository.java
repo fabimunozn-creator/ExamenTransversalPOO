@@ -20,19 +20,39 @@ public class InvadergamesRepository {
     // CRUD:
     public boolean agregarRenta(Renta r) throws SQLException {
         boolean resp = false;
+        Cliente existente = obtenerCliente(r.getCliente().getRut());
         Cliente cli = r.getCliente();
         try {
             coneLocal = new Conexion().getCone();
 
-            String sql2 = "insert into cliente(rut, nombre_completo, telefono, correo)\n" +
-                          "values(?,?,?,?)";
-            PreparedStatement ps2 = coneLocal.prepareStatement(sql2);
-            ps2.setString(1, cli.getRut());
-            ps2.setString(2, cli.getNombreCompleto());
-            ps2.setString(3, cli.getTelefono());
-            ps2.setString(4, cli.getCorreo());
-            ps2.executeUpdate();
 
+            String sql2insert = "insert into cliente(rut, nombre_completo, telefono, correo)\n" +
+                    "values(?,?,?,?)";
+            String sql2update = "update cliente set nombre_completo=?, telefono=?, correo=? where rut=?";
+            if(existente == null){
+                try {
+                    PreparedStatement ps2 = coneLocal.prepareStatement(sql2insert);
+                    ps2.setString(1, cli.getRut());
+                    ps2.setString(2, cli.getNombreCompleto());
+                    ps2.setString(3, cli.getTelefono());
+                    ps2.setString(4, cli.getCorreo());
+                    ps2.executeUpdate();
+                } catch (Exception e) {
+                    System.err.println(e.getMessage());
+                }
+            }else {
+                try {
+                    PreparedStatement ps2 = coneLocal.prepareStatement(sql2update);
+
+                    ps2.setString(1, cli.getNombreCompleto());
+                    ps2.setString(2, cli.getTelefono());
+                    ps2.setString(3, cli.getCorreo());
+                    ps2.setString(4, cli.getRut());
+                    ps2.executeUpdate();
+                } catch (Exception e) {
+                    System.err.println(e.getMessage());
+                }
+            }
             String sql = "INSERT INTO renta(id, nombre_producto, plataforma, dias_arriendo, fecha_arriendo, estado_arriendo, precio_por_dia, tipo, formato, genero, incluye_manual, cantidad_controles, tipo_cableado, rut_cliente)\n" +
                          "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)\n";
             PreparedStatement ps = coneLocal.prepareStatement(sql);
@@ -276,8 +296,20 @@ public class InvadergamesRepository {
             String sql = "select * from cliente";
             PreparedStatement ps = coneLocal.prepareStatement(sql);
             ResultSet rs = ps.executeQuery();
+            Cliente c = null;
+            while (rs.next()){
 
+                String rut = rs.getString("rut");
+                String nom = rs.getString("nombre_completo");
+                String telef = rs.getString("telefono");
+                String correo = rs.getString("correo");
 
+                c = new Cliente(rut,nom,telef,correo);
+            }
+            boolean seLogro = clientes.add(c);
+            if (!seLogro){
+                throw new IllegalStateException("Algo pasó");
+            }
         } catch (Exception e) {
             System.err.println(e.getMessage());
         }finally {

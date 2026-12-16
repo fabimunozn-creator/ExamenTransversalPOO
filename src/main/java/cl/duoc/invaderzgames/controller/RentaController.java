@@ -318,6 +318,10 @@ public class RentaController {
 
                 String telefono = fieldTelefonoCliente.getText();
                 cli = new Cliente(rut,nomCli,telefono,correo);
+
+                if (gryc.contarRentasPorCliente(cli.getRut()) >= 3){
+                    throw new IllegalArgumentException("Este Cliente no puede tener más de 3 rentas");
+                }
             }catch(NumberFormatException nfe){
                 labelMensaje.setText("Complete los campos del Cliente");
             } catch (Exception e) {
@@ -349,8 +353,6 @@ public class RentaController {
                 r = new ConsolaRetro(id,"Consola " +plataforma, plataforma, diasArriendo, fecha, estadoArriendo, precio, cli, numControles, cableado);
             }
 
-
-            //Santiago, la variable "seManda" es el que se debe cambiar por el "boolean resp..., todos los "add" serán puestos como el metodo sacado del repository
             boolean seManda = new InvadergamesRepository().agregarRenta(r);
             if (seManda){
                 limpiar();
@@ -413,7 +415,6 @@ public class RentaController {
                 } else if (r instanceof ConsolaRetro cr) {
                     radioConsola.setSelected(true);
 
-                    radioConsola.setSelected(false);
                     fieldNumControles.setText(cr.getCantidadControles() + "");
                     comboTipoCableado.setValue(cr.getTipoCableado());
                     anchorConsola.setDisable(false);
@@ -483,6 +484,7 @@ public class RentaController {
                 r = new ConsolaRetro(id, r.getNombreProducto(), plat, dias, fecha, r.getEstadoArriendo(), prec, clie, controles, cableado);
 
             } else if (radioVideojuego.isSelected()) {
+                String nom = fieldNomProducto.getText();
                 String format = "";
                 if(radioDisco.isSelected()){
                     format = "Disco";
@@ -492,7 +494,7 @@ public class RentaController {
                 String gen = comboGenero.getValue();
                 boolean manual = checkManual.isSelected();
 
-                r = new Videojuego(id, r.getNombreProducto(), plat, dias, fecha, r.getEstadoArriendo(), prec, clie, format, gen, manual);
+                r = new Videojuego(id, nom, plat, dias, fecha, r.getEstadoArriendo(), prec, clie, format, gen, manual);
             }
 
             radioConsola.setDisable(false);
