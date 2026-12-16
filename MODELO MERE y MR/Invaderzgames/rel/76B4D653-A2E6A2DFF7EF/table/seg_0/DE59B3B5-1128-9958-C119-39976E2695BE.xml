@@ -1,0 +1,205 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="DE59B3B5-1128-9958-C119-39976E2695BE" name="RENTA">
+<createdBy>Tareas</createdBy>
+<createdTime>2026-12-16 13:18:43 UTC</createdTime>
+<generatorID>93A3E823-4BD6-2DE6-93A6-84ACF66106A9</generatorID>
+<ownerDesignName>Invaderzgames</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="id" id="D6C2FA8E-A092-F4F9-2DEE-596B236A452A">
+<createdBy>Tareas</createdBy>
+<createdTime>2026-12-16 13:18:43 UTC</createdTime>
+<generatorID>0A6D4172-CDA9-F90E-8627-942521FB910B</generatorID>
+<ownerDesignName>Invaderzgames</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>10</dataTypeSize>
+<ownDataTypeParameters>10,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="tipo" id="9FDB76D8-8950-5193-E5E0-05F878BAEDB1">
+<createdBy>Tareas</createdBy>
+<createdTime>2026-12-16 13:18:43 UTC</createdTime>
+<generatorID>810FF557-C6BE-7B4F-50A5-1B013C564DEF</generatorID>
+<ownerDesignName>Invaderzgames</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>20</dataTypeSize>
+<ownDataTypeParameters>20,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="nombre_producto" id="208A5A19-F274-6C5E-1EA6-F1064FB1405F">
+<createdBy>Tareas</createdBy>
+<createdTime>2026-12-16 13:18:43 UTC</createdTime>
+<generatorID>654FEDD9-05E8-4654-6567-4A551168397B</generatorID>
+<ownerDesignName>Invaderzgames</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>100</dataTypeSize>
+<ownDataTypeParameters>100,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="plataforma" id="D4972DAD-9069-B834-8923-AA2107CA5624">
+<createdBy>Tareas</createdBy>
+<createdTime>2026-12-16 13:18:43 UTC</createdTime>
+<generatorID>737409DE-6373-593B-55F1-D8F351087018</generatorID>
+<ownerDesignName>Invaderzgames</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>30</dataTypeSize>
+<ownDataTypeParameters>30,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="dias_arriendo" id="670BADFD-AFCC-E585-2B2B-E3D40E41C88A">
+<createdBy>Tareas</createdBy>
+<createdTime>2026-12-16 13:18:43 UTC</createdTime>
+<generatorID>818962E7-CD75-5556-48EA-6996867CAAD3</generatorID>
+<ownerDesignName>Invaderzgames</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="fecha_arriendo" id="99FDA885-7C1D-3183-1E0C-6BBE5EA871A8">
+<createdBy>Tareas</createdBy>
+<createdTime>2026-12-16 13:18:43 UTC</createdTime>
+<generatorID>64852BDC-6664-13D5-DD98-F79017DF6989</generatorID>
+<ownerDesignName>Invaderzgames</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="estado_arriendo" id="EA6EDFE4-C0D2-847D-3D8D-10E3C650CBF7">
+<createdBy>Tareas</createdBy>
+<createdTime>2026-12-16 13:18:43 UTC</createdTime>
+<generatorID>5162BBCD-FD87-0636-158D-968C90B65EF1</generatorID>
+<ownerDesignName>Invaderzgames</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>20</dataTypeSize>
+<ownDataTypeParameters>20,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="precio_por_dia" id="5C0D286E-22C8-9C33-61D7-DB18BC0FFEA9">
+<createdBy>Tareas</createdBy>
+<createdTime>2026-12-16 13:18:43 UTC</createdTime>
+<generatorID>48B71D32-BB6E-3B27-CF3E-AADAE923EA41</generatorID>
+<ownerDesignName>Invaderzgames</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="formato" id="AAF98A41-AB58-4C5B-6A38-542C53E746C5">
+<createdBy>Tareas</createdBy>
+<createdTime>2026-12-16 13:18:43 UTC</createdTime>
+<generatorID>FA60CD75-7B48-44DD-5F84-6F7B00BA48BD</generatorID>
+<ownerDesignName>Invaderzgames</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>30</dataTypeSize>
+<ownDataTypeParameters>30,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="genero" id="DD16BC21-505B-52F3-79F7-16F6D334EB26">
+<createdBy>Tareas</createdBy>
+<createdTime>2026-12-16 13:18:43 UTC</createdTime>
+<generatorID>3789BFF9-5669-5F40-AEFD-82306A0437F7</generatorID>
+<ownerDesignName>Invaderzgames</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>30</dataTypeSize>
+<ownDataTypeParameters>30,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="incluye_manual" id="83DA33EB-409E-5B27-F86D-ED6731FEC155">
+<createdBy>Tareas</createdBy>
+<createdTime>2026-12-16 13:18:43 UTC</createdTime>
+<generatorID>8DC69237-FEB6-862F-59EF-754847B80A07</generatorID>
+<ownerDesignName>Invaderzgames</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT006</logicalDatatype>
+<dataTypeSize>1</dataTypeSize>
+<ownDataTypeParameters>1,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="cantidad_controles" id="D9EA04DE-BA33-8EF8-42F4-E311BE07BB8C">
+<createdBy>Tareas</createdBy>
+<createdTime>2026-12-16 13:18:43 UTC</createdTime>
+<generatorID>74458F3B-17A4-BC29-121E-D0DA7C7B6EA6</generatorID>
+<ownerDesignName>Invaderzgames</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="tipo_cableado" id="AE59ABF3-39A1-1A63-1AD2-69687E899A0F">
+<createdBy>Tareas</createdBy>
+<createdTime>2026-12-16 13:18:43 UTC</createdTime>
+<generatorID>B84E38F5-92A4-5D8B-7078-A4C825654370</generatorID>
+<ownerDesignName>Invaderzgames</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>30</dataTypeSize>
+<ownDataTypeParameters>30,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="CLIENTE_rut" id="3012750D-7945-FEB7-AC38-3EC3A05A632B">
+<createdBy>Tareas</createdBy>
+<createdTime>2026-12-16 13:18:43 UTC</createdTime>
+<generatorID>9F12B6BE-49EF-F411-C04D-494D307A9EE7</generatorID>
+<ownerDesignName>Invaderzgames</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>12</dataTypeSize>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="4D498F31-E107-E487-2483-A063C2E924D7" referredColumn="F2B798A0-4130-A377-B2AA-27B3435D8CD0"/>
+</associations>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="BD4DBAEB-7563-AF5D-28CB-F6E9AD9E102D" name="RENTA_PK">
+<createdBy>Tareas</createdBy>
+<createdTime>2026-12-16 13:18:43 UTC</createdTime>
+<generatorID>5305EA19-5B78-328A-71ED-F1651BF8948A</generatorID>
+<ownerDesignName>Invaderzgames</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="D6C2FA8E-A092-F4F9-2DEE-596B236A452A"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="9FFAAD01-9253-19CA-7697-BD24D6CFE8F3" name="RENTA_CLIENTE_FK">
+<createdBy>Tareas</createdBy>
+<createdTime>2026-12-16 13:18:43 UTC</createdTime>
+<generatorID>E2656BE7-E8CC-7BAB-8580-5313B6DA2D4C</generatorID>
+<ownerDesignName>Invaderzgames</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="3012750D-7945-FEB7-AC38-3EC3A05A632B"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

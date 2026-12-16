@@ -1,0 +1,37 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Diagram class="oracle.dbtools.crest.swingui.logical.DPVLogical" name="Logical" id="DCADD3A0-50BE-8F9F-0B4A-2299A92C2E5B">
+<createdBy>Tareas</createdBy>
+<modifiedBy>Tareas</modifiedBy>
+<createdTime>2026-12-16 12:56:45 UTC</createdTime>
+<autoRoute>false</autoRoute>
+<boxInbox>true</boxInbox>
+<showLegend>false</showLegend>
+<showLabels>false</showLabels>
+<showRelAttributes>false</showRelAttributes>
+<gridEnabled>false</gridEnabled>
+<showGrid>false</showGrid>
+<diagramColor>-1</diagramColor>
+<display>false</display>
+<notation>1</notation>
+<objectViews>
+<OView class="oracle.dbtools.crest.swingui.logical.TVEntity" oid="446CB6C8-BAAC-6512-D43E-AC3BE242D05E" otype="Entity" vid="B106C181-EF91-6D88-8A4C-CC9215B331F2">
+<hideElementsInCurrentOnly>false</hideElementsInCurrentOnly>
+<bounds x="440" y="298" width="130" height="83"/>
+</OView>
+<OView class="oracle.dbtools.crest.swingui.logical.TVEntity" oid="93A3E823-4BD6-2DE6-93A6-84ACF66106A9" otype="Entity" vid="3F7436E7-ECF4-4791-02B1-67D63B091464">
+<hideElementsInCurrentOnly>false</hideElementsInCurrentOnly>
+<bounds x="179" y="215" width="123" height="227"/>
+</OView>
+</objectViews>
+<connectors>
+<Connector class="oracle.dbtools.crest.swingui.logical.TVRelation" oid="E2656BE7-E8CC-7BAB-8580-5313B6DA2D4C" otype="Relation" vid_source="B106C181-EF91-6D88-8A4C-CC9215B331F2" vid_target="3F7436E7-ECF4-4791-02B1-67D63B091464">
+<hideElementsInCurrentOnly>false</hideElementsInCurrentOnly>
+<backgroundColor>-16777216</backgroundColor>
+<lineWidth>1</lineWidth>
+<points>
+<point x="440" y="339"/>
+<point x="302" y="339"/>
+</points>
+</Connector>
+</connectors>
+</Diagram>

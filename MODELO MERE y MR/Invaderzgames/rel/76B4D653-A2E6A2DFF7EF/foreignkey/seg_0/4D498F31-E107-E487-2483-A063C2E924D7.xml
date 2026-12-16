@@ -1,0 +1,17 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="4D498F31-E107-E487-2483-A063C2E924D7" containerWithKeyObject="DE59B3B5-1128-9958-C119-39976E2695BE" localFKIndex="9FFAAD01-9253-19CA-7697-BD24D6CFE8F3" name="RENTA_CLIENTE_FK">
+<createdBy>Tareas</createdBy>
+<createdTime>2026-12-16 13:18:43 UTC</createdTime>
+<generatorID>E2656BE7-E8CC-7BAB-8580-5313B6DA2D4C</generatorID>
+<ownerDesignName>Invaderzgames</ownerDesignName>
+<referredTableLongName>CLIENTE</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>CACE25FB-8E0A-FEA9-39AF-302C46BEB0CD</referredTableID>
+<keyObject>FAA63098-5E49-6EB1-BA63-83218EC07A90</keyObject>
+<referredKeyID>FAA63098-5E49-6EB1-BA63-83218EC07A90</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>rut</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

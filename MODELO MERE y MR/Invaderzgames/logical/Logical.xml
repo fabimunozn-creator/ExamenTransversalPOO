@@ -1,0 +1,7 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<LogicalDesign class="oracle.dbtools.crest.model.design.logical.LogicalDesign" name="Logical" id="86A8BA27-84E9-FC96-2BA0-E06D1EDF1E9C" mainViewID="DCADD3A0-50BE-8F9F-0B4A-2299A92C2E5B">
+<createdBy>Tareas</createdBy>
+<createdTime>2026-12-16 12:22:56 UTC</createdTime>
+<ownerDesignName>Invaderzgames</ownerDesignName>
+<shouldBeOpen>false</shouldBeOpen>
+</LogicalDesign>

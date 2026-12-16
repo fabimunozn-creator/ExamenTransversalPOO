@@ -1,0 +1,19 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="Relation_1" directorySegmentName="seg_0" id="E2656BE7-E8CC-7BAB-8580-5313B6DA2D4C">
+<createdBy>Tareas</createdBy>
+<createdTime>2026-12-16 13:17:05 UTC</createdTime>
+<ownerDesignName>Invaderzgames</ownerDesignName>
+<engineerTo>
+<item key="76B4D653-DF32-4315-B390-A2E6A2DFF7EF" value="true"/>
+</engineerTo>
+<sourcePk>CA159615-55FB-CFEB-FBD8-20819E1A5EAF</sourcePk>
+<identifying>false</identifying>
+<optionalSource>true</optionalSource>
+<optionalTarget>false</optionalTarget>
+<sourceCardinality>1</sourceCardinality>
+<sourceEntity>446CB6C8-BAAC-6512-D43E-AC3BE242D05E</sourceEntity>
+<targetCardinalityString>*</targetCardinalityString>
+<targetEntity>93A3E823-4BD6-2DE6-93A6-84ACF66106A9</targetEntity>
+<transferable>true</transferable>
+<deleteRule>NO ACTION</deleteRule>
+</Relation>

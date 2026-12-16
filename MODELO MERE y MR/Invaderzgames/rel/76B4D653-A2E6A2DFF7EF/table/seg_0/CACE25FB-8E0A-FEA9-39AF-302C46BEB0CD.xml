@@ -1,0 +1,74 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="CACE25FB-8E0A-FEA9-39AF-302C46BEB0CD" name="CLIENTE">
+<createdBy>Tareas</createdBy>
+<createdTime>2026-12-16 13:18:43 UTC</createdTime>
+<generatorID>446CB6C8-BAAC-6512-D43E-AC3BE242D05E</generatorID>
+<ownerDesignName>Invaderzgames</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="rut" id="F2B798A0-4130-A377-B2AA-27B3435D8CD0">
+<createdBy>Tareas</createdBy>
+<createdTime>2026-12-16 13:18:43 UTC</createdTime>
+<generatorID>E045CA5D-CEB1-6443-C5D9-06FE4AF86E5E</generatorID>
+<ownerDesignName>Invaderzgames</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>12</dataTypeSize>
+<ownDataTypeParameters>12,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="nombre_completo" id="715E5BC4-6BAD-5438-DD17-D49DA49A2BFF">
+<createdBy>Tareas</createdBy>
+<createdTime>2026-12-16 13:18:43 UTC</createdTime>
+<generatorID>F5534280-11CD-52B5-6263-F9A49CC5F226</generatorID>
+<ownerDesignName>Invaderzgames</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>100</dataTypeSize>
+<ownDataTypeParameters>100,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="telefono" id="8A47A7CC-E38C-4636-4525-9D299C762AD5">
+<createdBy>Tareas</createdBy>
+<createdTime>2026-12-16 13:18:43 UTC</createdTime>
+<generatorID>4DFAD89A-BD77-C021-6F3B-7952CE3A50C1</generatorID>
+<ownerDesignName>Invaderzgames</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>20</dataTypeSize>
+<ownDataTypeParameters>20,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="correo" id="47ED9B64-9D14-40FB-80EF-4F19D2466A97">
+<createdBy>Tareas</createdBy>
+<createdTime>2026-12-16 13:18:43 UTC</createdTime>
+<generatorID>2E8196B4-9A45-AB72-4966-B7671BAF22F6</generatorID>
+<ownerDesignName>Invaderzgames</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>100</dataTypeSize>
+<ownDataTypeParameters>100,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="FAA63098-5E49-6EB1-BA63-83218EC07A90" name="CLIENTE_PK">
+<createdBy>Tareas</createdBy>
+<createdTime>2026-12-16 13:18:43 UTC</createdTime>
+<generatorID>CA159615-55FB-CFEB-FBD8-20819E1A5EAF</generatorID>
+<ownerDesignName>Invaderzgames</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="F2B798A0-4130-A377-B2AA-27B3435D8CD0"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

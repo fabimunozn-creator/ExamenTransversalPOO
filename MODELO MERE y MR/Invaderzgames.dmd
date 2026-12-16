@@ -1,0 +1,8 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<OSDM_Design class="oracle.dbtools.crest.model.design.Design" name="Invaderzgames" id="A92FD3EE-3060-ED2B-454D-5C2DF5EC2CE0" version="3.5">
+<createdBy>Tareas</createdBy>
+<createdTime>2026-12-16 12:22:56 UTC</createdTime>
+<ownerDesignName>Invaderzgames</ownerDesignName>
+<capitalNames>false</capitalNames>
+<designId>A92FD3EE-3060-ED2B-454D-5C2DF5EC2CE0</designId>
+</OSDM_Design>
