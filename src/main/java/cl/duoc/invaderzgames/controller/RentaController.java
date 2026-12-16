@@ -17,6 +17,8 @@ import java.util.ArrayList;
 public class RentaController {
 
     @FXML
+    private Button buttonBuscCliente;
+    @FXML
     private AnchorPane anchorCliente;
     @FXML
     private TextField fieldBuscar;
@@ -114,21 +116,8 @@ public class RentaController {
     public RentaController() throws SQLException {
     }
 
-
-
-
-
     private void cargarTabla(){
         try {
-
-
-            labelJuegosActivos.setText(gryc.getNumVideojuegos() + " de 15");
-            labelConsolasActivas.setText(gryc.getNumConsolas() + " de 6");
-
-            System.out.println("GRYC NUMERO DE JUEGOS = " + gryc.getNumVideojuegos());
-            System.out.println("GRYC NUMERO DE CONSOLAS = " + gryc.getNumConsolas());
-
-
 
             colID.setCellValueFactory(new PropertyValueFactory<>("id"));
             colTipo.setCellValueFactory(new PropertyValueFactory<>("tipo"));
@@ -146,6 +135,13 @@ public class RentaController {
             tableRentas.setItems(datos);
 
             tableRentas.refresh(); //Esto no lo vimos en clase
+
+            gryc.setRentas();
+            labelJuegosActivos.setText(gryc.getNumVideojuegos() + " de 15");
+            labelConsolasActivas.setText(gryc.getNumConsolas() + " de 6");
+
+            System.out.println("GRYC NUMERO DE JUEGOS = " + gryc.getNumVideojuegos());
+            System.out.println("GRYC NUMERO DE CONSOLAS = " + gryc.getNumConsolas());
         } catch (Exception e) {
             labelMensaje.setText(e.getMessage());
         }
@@ -209,6 +205,7 @@ public class RentaController {
             tableRentas.setOnMouseClicked(event -> {
                 Renta r = tableRentas.getSelectionModel().getSelectedItem();
                 fieldBuscar.setText(r.getId());
+                fieldRut.setText(r.getCliente().getRut());
                 //labelMensaje.setText("Cambia datos en el panel izquierdo y después haz clic en el botón Editar");
 
             });
@@ -514,6 +511,28 @@ public class RentaController {
             }
         } catch (Exception e) {
             labelMensaje.setText(e.getMessage());
+        }
+    }
+
+    public void buscarCliente() {
+        try{
+            String run = fieldRut.getText();
+            if (run.isBlank()){
+                labelMensaje.setText("Debe escribir el rut de un cliente para encontrar sus datos");
+                return;
+            }
+            Cliente c = new InvadergamesRepository().obtenerCliente(run);
+            if (c == null){
+                labelMensaje.setText("EL CLIENTE NO EXISTE");
+                return;
+            }
+            fieldNomCliente.setText(c.getNombreCompleto());
+            fieldTelefonoCliente.setText(c.getTelefono());
+            fieldCorreoCliente.setText(c.getCorreo());
+
+
+        } catch (Exception e) {
+            throw new RuntimeException(e.getMessage());
         }
     }
 }

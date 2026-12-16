@@ -6,6 +6,7 @@ import cl.duoc.invaderzgames.model.Renta;
 import cl.duoc.invaderzgames.model.Videojuego;
 import cl.duoc.invaderzgames.utils.Conexion;
 
+import javax.xml.transform.Result;
 import java.sql.*;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -266,5 +267,46 @@ public class InvadergamesRepository {
             coneLocal.close();
         }
         return r;
+    }
+
+    public ArrayList<Cliente> obtenerClientes() throws SQLException{
+        ArrayList<Cliente> clientes = new ArrayList<>();
+        try{
+            coneLocal = new Conexion().getCone();
+            String sql = "select * from cliente";
+            PreparedStatement ps = coneLocal.prepareStatement(sql);
+            ResultSet rs = ps.executeQuery();
+
+
+        } catch (Exception e) {
+            System.err.println(e.getMessage());
+        }finally {
+            coneLocal.close();
+        }
+        return clientes;
+    }
+
+    public Cliente obtenerCliente (String rut) throws SQLException{
+        Cliente cli = null;
+        try{
+            coneLocal = new Conexion().getCone();
+            String sqlParaCliente = "select * from cliente where rut = ?";
+            PreparedStatement ps = coneLocal.prepareStatement(sqlParaCliente);
+
+            ps.setString(1, rut);
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()){
+                String nombre = rs.getString("nombre_completo");
+                String telefono = rs.getString("telefono");
+                String correo = rs.getString("correo");
+
+                cli = new Cliente(rut, nombre, telefono, correo);
+            }
+        } catch (Exception e) {
+            throw new RuntimeException(e.getMessage());
+        } finally {
+            coneLocal.close();
+        }
+        return cli;
     }
 }

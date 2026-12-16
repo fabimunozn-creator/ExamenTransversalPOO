@@ -261,6 +261,11 @@
                               <Font name="Agency FB" size="31.0" />
                            </font>
                         </Button>
+                        <Button fx:id="buttonBuscCliente" layoutX="211.0" layoutY="119.0" mnemonicParsing="false" onAction="#buscarCliente" prefHeight="53.0" prefWidth="195.0" style="-fx-background-color: #b2f569; -fx-background-radius: 30;" text="👤 Buscar Cliente" textFill="#22451a">
+                           <font>
+                              <Font name="Agency FB" size="27.0" />
+                           </font>
+                        </Button>
                      </children>
                   </AnchorPane>
                   <AnchorPane layoutX="235.0" layoutY="443.0" prefHeight="150.0" prefWidth="206.0" style="-fx-border-color: #567e41; -fx-border-radius: 5; -fx-border-width: 3;" visible="false">

@@ -8,14 +8,44 @@ import java.util.ArrayList;
 public class GestorRentasYClientes {
     private int numConsolas;
     private int numVideojuegos;
-    ArrayList<Renta> rentas;
-
+    ArrayList<Renta> rentas = new ArrayList<>();
+    ArrayList<Cliente> clientes = new ArrayList<>();
 
     public GestorRentasYClientes() throws SQLException{
-        setNumVideojuegos(numVideojuegos);
+        setRentas();
         setNumConsolas(numConsolas);
-        rentas = new InvadergamesRepository().obtenerRentas();
+        setNumVideojuegos(numVideojuegos);
+        numConsolas = 0;
+        numVideojuegos = 0;
+    }
 
+    public int getNumConsolas() {
+        return numConsolas;
+    }
+
+    public int getNumVideojuegos() {
+        return numVideojuegos;
+    }
+
+    public void setNumConsolas(int numConsolas) {
+        this.numConsolas = numConsolas;
+    }
+
+    public void setNumVideojuegos(int numVideojuegos) {
+        this.numVideojuegos = numVideojuegos;
+    }
+
+    public ArrayList<Renta> getRentas() {
+        return rentas;
+    }
+
+
+
+    public void setRentas() throws SQLException {
+
+        rentas = new InvadergamesRepository().obtenerRentas();
+        numConsolas = 0;
+        numVideojuegos = 0;
         for (Renta r : rentas){
             if (r instanceof Videojuego){
                 numVideojuegos++;
@@ -31,30 +61,6 @@ public class GestorRentasYClientes {
         if (numConsolas > 6){
             throw new IllegalArgumentException("No pueden haber más de 6 consolas registradas");
         }
-    }
-
-    public int getNumConsolas() {
-        return numConsolas;
-    }
-
-    public int getNumVideojuegos() {
-        return numVideojuegos;
-    }
-
-    private void setNumConsolas(int numConsolas) {
-        this.numConsolas = numConsolas;
-    }
-
-    private void setNumVideojuegos(int numVideojuegos) {
-        this.numVideojuegos = numVideojuegos;
-    }
-
-    public ArrayList<Renta> getRentas() {
-        return rentas;
-    }
-
-    private void setRentas(ArrayList<Renta> rentas) {
-        this.rentas = rentas;
     }
 
 }
